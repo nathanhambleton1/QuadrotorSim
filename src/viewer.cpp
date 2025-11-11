@@ -356,12 +356,20 @@ void main() {
             canvas_x = 0; canvas_y = 0; canvas_w = display_w; canvas_h = display_h;
         }
 
-        // Set viewport/scissor to the canvas region and clear color+depth for that region
+        // Clear the full framebuffer first to avoid ghosting when UI windows move.
+        // Previously we only cleared the canvas region which left pixels behind when the
+        // ImGui window moved, producing "trails". Clearing the full buffer each frame
+        // ensures old frames aren't preserved.
+        glViewport(0, 0, display_w, display_h);
+        glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        // Now restrict rendering to the canvas region and clear depth only so the 3D scene
+        // depth buffer is fresh for this area.
         glEnable(GL_SCISSOR_TEST);
         glViewport(canvas_x, canvas_y, canvas_w, canvas_h);
         glScissor(canvas_x, canvas_y, canvas_w, canvas_h);
-        glClearColor(50.0f/255.0f, 50.0f/255.0f, 50.0f/255.0f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        glClear(GL_DEPTH_BUFFER_BIT);
 
         // Build camera/projection matching the canvas aspect
         float fov = 45.0f;
