@@ -5,6 +5,10 @@
 #include <vector>
 #include <chrono>
 #include <Eigen/Dense>
+#include <cmath>
+#include <algorithm>
+#include <string>
+#include <sstream>
 
 #include "simulation.hpp"
 #include "environment.hpp"
@@ -36,9 +40,96 @@
 
 #if defined(HAS_GLFW) && defined(HAS_IMGUI) && defined(HAS_GLAD)
 
-// simple 2D transform: world (x,y) -> screen
-static ImVec2 worldToScreen(const Eigen::Vector3d& p, float originX, float originY, float scale) {
-    return ImVec2(originX + static_cast<float>(p.x()) * scale, originY - static_cast<float>(p.y()) * scale);
+// Project a 3D world point to 2D canvas coordinates using a 4x4 VP matrix.
+// Returns a pair: <visible, screen pos>. If the point is behind the camera or outside the
+// clip volume, visible will be false.
+static std::pair<bool, ImVec2> projectWorldToScreen(const Eigen::Vector3f& p, const Eigen::Matrix4f& vp,
+                                                    const ImVec2& canvas_p0, const ImVec2& canvas_sz) {
+    Eigen::Vector4f v(p.x(), p.y(), p.z(), 1.0f);
+    Eigen::Vector4f clip = vp * v;
+    // perspective divide
+    if (clip.w() == 0.0f) return {false, ImVec2(0,0)};
+    float ndc_x = clip.x() / clip.w();
+    float ndc_y = clip.y() / clip.w();
+    float ndc_z = clip.z() / clip.w();
+
+    // simple frustum culling in NDC space
+    if (ndc_x < -1.0f || ndc_x > 1.0f || ndc_y < -1.0f || ndc_y > 1.0f || ndc_z < -1.0f || ndc_z > 1.0f) {
+        return {false, ImVec2(0,0)};
+    }
+
+    // Convert NDC [-1,1] to canvas coordinates (ImGui origin at top-left)
+    float sx = (ndc_x * 0.5f + 0.5f) * canvas_sz.x;
+    // NDC y = +1 is top, so invert to map to ImGui Y
+    float sy = (1.0f - (ndc_y * 0.5f + 0.5f)) * canvas_sz.y;
+    ImVec2 screen(canvas_p0.x + sx, canvas_p0.y + sy);
+    return {true, screen};
+}
+
+// Build a right-handed perspective projection matrix (matching OpenGL NDC convention)
+static Eigen::Matrix4f makePerspective(float fovDeg, float aspect, float znear, float zfar) {
+    const float PI_F = 3.14159265358979323846f;
+    float rad = fovDeg * (PI_F / 180.0f);
+    float f = 1.0f / tanf(rad * 0.5f);
+    Eigen::Matrix4f m = Eigen::Matrix4f::Zero();
+    m(0,0) = f / aspect;
+    m(1,1) = f;
+    m(2,2) = (zfar + znear) / (znear - zfar);
+    m(2,3) = (2.0f * zfar * znear) / (znear - zfar);
+    m(3,2) = -1.0f;
+    return m;
+}
+
+// Build a right-handed lookAt view matrix (OpenGL style)
+static Eigen::Matrix4f makeLookAt(const Eigen::Vector3f& eye, const Eigen::Vector3f& center, const Eigen::Vector3f& up) {
+    Eigen::Vector3f f = (center - eye).normalized();
+    Eigen::Vector3f s = f.cross(up).normalized();
+    Eigen::Vector3f u = s.cross(f);
+
+    Eigen::Matrix4f m = Eigen::Matrix4f::Identity();
+    m(0,0) = s.x(); m(0,1) = s.y(); m(0,2) = s.z();
+    m(1,0) = u.x(); m(1,1) = u.y(); m(1,2) = u.z();
+    m(2,0) = -f.x(); m(2,1) = -f.y(); m(2,2) = -f.z();
+    m(0,3) = -s.dot(eye);
+    m(1,3) = -u.dot(eye);
+    m(2,3) = f.dot(eye);
+    return m;
+}
+
+// Minimal shader helpers
+static GLuint compileShader(GLenum type, const char* src) {
+    GLuint s = glCreateShader(type);
+    glShaderSource(s, 1, &src, NULL);
+    glCompileShader(s);
+    GLint ok = GL_FALSE;
+    glGetShaderiv(s, GL_COMPILE_STATUS, &ok);
+    if (ok == GL_FALSE) {
+        GLint len = 0; glGetShaderiv(s, GL_INFO_LOG_LENGTH, &len);
+        std::string log(len, '\0');
+        glGetShaderInfoLog(s, len, NULL, &log[0]);
+        fprintf(stderr, "Shader compile error: %s\n", log.c_str());
+        glDeleteShader(s);
+        return 0;
+    }
+    return s;
+}
+
+static GLuint linkProgram(GLuint vs, GLuint fs) {
+    GLuint p = glCreateProgram();
+    glAttachShader(p, vs);
+    glAttachShader(p, fs);
+    glLinkProgram(p);
+    GLint ok = GL_FALSE;
+    glGetProgramiv(p, GL_LINK_STATUS, &ok);
+    if (ok == GL_FALSE) {
+        GLint len = 0; glGetProgramiv(p, GL_INFO_LOG_LENGTH, &len);
+        std::string log(len, '\0');
+        glGetProgramInfoLog(p, len, NULL, &log[0]);
+        fprintf(stderr, "Program link error: %s\n", log.c_str());
+        glDeleteProgram(p);
+        return 0;
+    }
+    return p;
 }
 
 int main() {
@@ -77,7 +168,71 @@ int main() {
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 130");
 
+    // ---- Minimal GL resources for 3D drawing ----
+    // simple shader: transforms a vec3 by uMVP, and uses uColor; point size controlled by uPointSize
+    const char* vs_src = R"glsl(#version 330 core
+layout(location = 0) in vec3 aPos;
+uniform mat4 uMVP;
+uniform float uPointSize;
+void main() {
+    gl_Position = uMVP * vec4(aPos, 1.0);
+    gl_PointSize = uPointSize;
+}
+)glsl";
+
+    const char* fs_src = R"glsl(#version 330 core
+uniform vec4 uColor;
+out vec4 FragColor;
+void main() {
+    FragColor = uColor;
+}
+)glsl";
+
+    GLuint vs = compileShader(GL_VERTEX_SHADER, vs_src);
+    GLuint fs = compileShader(GL_FRAGMENT_SHADER, fs_src);
+    GLuint lineProgram = 0;
+    if (vs && fs) lineProgram = linkProgram(vs, fs);
+    if (vs) glDeleteShader(vs);
+    if (fs) glDeleteShader(fs);
+
+    GLint loc_uMVP = -1, loc_uColor = -1, loc_uPointSize = -1;
+    if (lineProgram) {
+        loc_uMVP = glGetUniformLocation(lineProgram, "uMVP");
+        loc_uColor = glGetUniformLocation(lineProgram, "uColor");
+        loc_uPointSize = glGetUniformLocation(lineProgram, "uPointSize");
+    }
+
+    GLuint vaoPath = 0, vboPath = 0;
+    glGenVertexArrays(1, &vaoPath);
+    glGenBuffers(1, &vboPath);
+    glBindVertexArray(vaoPath);
+    glBindBuffer(GL_ARRAY_BUFFER, vboPath);
+    glBufferData(GL_ARRAY_BUFFER, 0, NULL, GL_DYNAMIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glBindVertexArray(0);
+
+    GLuint vaoPoints = 0, vboPoints = 0;
+    glGenVertexArrays(1, &vaoPoints);
+    glGenBuffers(1, &vboPoints);
+    glBindVertexArray(vaoPoints);
+    glBindBuffer(GL_ARRAY_BUFFER, vboPoints);
+    glBufferData(GL_ARRAY_BUFFER, 0, NULL, GL_DYNAMIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glBindVertexArray(0);
+
+    // enable program point size (so gl_PointSize in VS works) and depth testing
+    glEnable(GL_PROGRAM_POINT_SIZE);
+    glEnable(GL_DEPTH_TEST);
+
     // 3. Simulation
+    // orbit camera state (yaw,pitch,radius) - will be updated by mouse during the main loop
+    float yaw = -0.78539816339f;   // -45 degrees
+    float pitch = 0.4f;            // ~23 degrees
+    float radius = 12.0f;
+    const float pitchLimit = 1.49f;
+
     Simulation sim;
     sim.planPath();
 
@@ -143,57 +298,46 @@ int main() {
         ImGui::End();
 
         // drawing area
-        ImGui::Begin("World");
+    ImGui::Begin("World", NULL, ImGuiWindowFlags_NoBackground);
         ImVec2 canvas_p0 = ImGui::GetCursorScreenPos();            // top-left
         ImVec2 canvas_sz = ImGui::GetContentRegionAvail();
         if (canvas_sz.x < 50) canvas_sz.x = 50;
         if (canvas_sz.y < 50) canvas_sz.y = 50;
         ImVec2 canvas_p1 = ImVec2(canvas_p0.x + canvas_sz.x, canvas_p0.y + canvas_sz.y);
 
-        // background
-        ImDrawList* draw_list = ImGui::GetWindowDrawList();
-        draw_list->AddRectFilled(canvas_p0, canvas_p1, IM_COL32(50, 50, 50, 255));
-        draw_list->AddRect(canvas_p0, canvas_p1, IM_COL32(255, 255, 255, 255));
+    // We'll render the background and 3D scene into the canvas region using OpenGL.
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
 
-        float scale = 50.0f;  // 1 m = 50 px
-        float originX = canvas_p0.x + 50;
-        float originY = canvas_p1.y - 50;
-
-        // draw obstacles (top-down x-y)
-        const auto& obstacles = sim.env().obstacles();
-        for (const auto& o : obstacles) {
-            ImVec2 c = worldToScreen(Eigen::Vector3d(o.x, o.y, o.z), originX, originY, scale);
-            draw_list->AddCircle(c, static_cast<float>(o.r) * scale, IM_COL32(255, 0, 0, 255), 32, 2.0f);
-        }
-
-        // draw path
-        const auto& wps = sim.waypoints();
-        for (size_t i = 1; i < wps.size(); ++i) {
-            ImVec2 a = worldToScreen(Eigen::Vector3d(wps[i-1].x, wps[i-1].y, wps[i-1].z), originX, originY, scale);
-            ImVec2 b = worldToScreen(Eigen::Vector3d(wps[i].x, wps[i].y, wps[i].z), originX, originY, scale);
-            draw_list->AddLine(a, b, IM_COL32(0, 255, 0, 255), 2.0f);
-        }
-
-        // If requested, sample along the path and draw collision points
-        if (showCollisions) {
-            const int samplesPerSegment = 12;
-            for (size_t i = 1; i < wps.size(); ++i) {
-                Eigen::Vector3d p1(wps[i-1].x, wps[i-1].y, wps[i-1].z);
-                Eigen::Vector3d p2(wps[i].x, wps[i].y, wps[i].z);
-                for (int s = 0; s <= samplesPerSegment; ++s) {
-                    double t = static_cast<double>(s) / samplesPerSegment;
-                    Eigen::Vector3d p = (1.0 - t) * p1 + t * p2;
-                    if (sim.env().isCollision(p.x(), p.y(), p.z())) {
-                        ImVec2 c = worldToScreen(p, originX, originY, scale);
-                        draw_list->AddCircleFilled(c, 4.0f, IM_COL32(255, 64, 64, 200));
-                    }
-                }
+        // Orbit camera interaction: right-mouse drag to yaw/pitch, mouse wheel to zoom (when over canvas)
+        ImGuiIO& io = ImGui::GetIO();
+        bool rightDown = io.MouseDown[1];
+        bool mouseOverCanvas = (io.MousePos.x >= canvas_p0.x && io.MousePos.x <= canvas_p1.x && io.MousePos.y >= canvas_p0.y && io.MousePos.y <= canvas_p1.y);
+        if (mouseOverCanvas) {
+            // drag to orbit
+            if (rightDown) {
+                const float sens = 0.01f; // radians per pixel
+                yaw += io.MouseDelta.x * sens;
+                pitch += -io.MouseDelta.y * sens;
+                // clamp pitch to avoid gimbal flip
+                pitch = std::max(-pitchLimit, std::min(pitchLimit, pitch));
+            }
+            // wheel to zoom
+            if (io.MouseWheel != 0.0f) {
+                radius -= io.MouseWheel * 2.0f; // zoom speed
+                radius = std::max(2.0f, std::min(100.0f, radius));
             }
         }
 
-        // draw quad
-        ImVec2 q = worldToScreen(sim.position(), originX, originY, scale);
-        draw_list->AddCircleFilled(q, 6.0f, IM_COL32(0, 128, 255, 255));
+        // compute camera position in world coordinates (orbiting around camTarget)
+        Eigen::Vector3f camTarget(3.0f, 1.5f, 1.5f);
+        Eigen::Vector3f camOffset(
+            radius * cosf(pitch) * cosf(yaw),
+            radius * cosf(pitch) * sinf(yaw),
+            radius * sinf(pitch)
+        );
+        Eigen::Vector3f camPosWorld = camTarget + camOffset;
+
+        // We'll render the 3D scene into the canvas area via OpenGL after ImGui prepares its draw data.
 
         ImGui::End();
 
@@ -201,13 +345,122 @@ int main() {
         ImGui::Render();
         int display_w, display_h;
         glfwGetFramebufferSize(window, &display_w, &display_h);
+
+        // Render 3D scene into the canvas rectangle (convert ImGui coords to framebuffer coords)
+        int canvas_x = static_cast<int>(canvas_p0.x);
+        int canvas_y = display_h - static_cast<int>(canvas_p0.y + canvas_sz.y);
+        int canvas_w = static_cast<int>(canvas_sz.x);
+        int canvas_h = static_cast<int>(canvas_sz.y);
+        if (canvas_w <= 0 || canvas_h <= 0) {
+            // fallback to full window
+            canvas_x = 0; canvas_y = 0; canvas_w = display_w; canvas_h = display_h;
+        }
+
+        // Set viewport/scissor to the canvas region and clear color+depth for that region
+        glEnable(GL_SCISSOR_TEST);
+        glViewport(canvas_x, canvas_y, canvas_w, canvas_h);
+        glScissor(canvas_x, canvas_y, canvas_w, canvas_h);
+        glClearColor(50.0f/255.0f, 50.0f/255.0f, 50.0f/255.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        // Build camera/projection matching the canvas aspect
+        float fov = 45.0f;
+        float aspect_canvas = (canvas_w > 0 && canvas_h > 0) ? (static_cast<float>(canvas_w) / static_cast<float>(canvas_h)) : 4.0f/3.0f;
+        Eigen::Matrix4f projGL = makePerspective(fov, aspect_canvas, 0.1f, 100.0f);
+    // Use the orbit camera position computed from mouse input
+    Eigen::Vector3f camUp(0.0f, 0.0f, 1.0f);
+    Eigen::Matrix4f viewGL = makeLookAt(camPosWorld, camTarget, camUp);
+        Eigen::Matrix4f mvp = projGL * viewGL;
+
+        // Draw path as GL_LINE_STRIP
+        const auto& wps_draw = sim.waypoints();
+        std::vector<float> pathVerts;
+        pathVerts.reserve(wps_draw.size() * 3);
+        for (const auto& wp : wps_draw) {
+            pathVerts.push_back(static_cast<float>(wp.x));
+            pathVerts.push_back(static_cast<float>(wp.y));
+            pathVerts.push_back(static_cast<float>(wp.z));
+        }
+        if (!pathVerts.empty() && lineProgram) {
+            glBindBuffer(GL_ARRAY_BUFFER, vboPath);
+            glBufferData(GL_ARRAY_BUFFER, pathVerts.size() * sizeof(float), pathVerts.data(), GL_DYNAMIC_DRAW);
+            glUseProgram(lineProgram);
+            glUniformMatrix4fv(loc_uMVP, 1, GL_FALSE, mvp.data());
+            glUniform4f(loc_uColor, 0.0f, 1.0f, 0.0f, 1.0f);
+            glBindVertexArray(vaoPath);
+            glDrawArrays(GL_LINE_STRIP, 0, static_cast<GLsizei>(pathVerts.size() / 3));
+        }
+
+        // Draw obstacles as GL_POINTS (size ~ radius)
+        const auto& obstacles_draw = sim.env().obstacles();
+        for (const auto& o : obstacles_draw) {
+            float pos[3] = {static_cast<float>(o.x), static_cast<float>(o.y), static_cast<float>(o.z)};
+            glBindBuffer(GL_ARRAY_BUFFER, vboPoints);
+            glBufferData(GL_ARRAY_BUFFER, sizeof(pos), pos, GL_DYNAMIC_DRAW);
+            glUseProgram(lineProgram);
+            glUniformMatrix4fv(loc_uMVP, 1, GL_FALSE, mvp.data());
+            glUniform4f(loc_uColor, 1.0f, 0.0f, 0.0f, 1.0f);
+            // scale point size so small radii are visible; adjust if needed
+            float pointSize = static_cast<float>(o.r) * 50.0f;
+            glUniform1f(loc_uPointSize, pointSize);
+            glBindVertexArray(vaoPoints);
+            glDrawArrays(GL_POINTS, 0, 1);
+        }
+
+        // Draw quad as a blue point
+        {
+            Eigen::Vector3d qp = sim.position();
+            float posq[3] = {static_cast<float>(qp.x()), static_cast<float>(qp.y()), static_cast<float>(qp.z())};
+            glBindBuffer(GL_ARRAY_BUFFER, vboPoints);
+            glBufferData(GL_ARRAY_BUFFER, sizeof(posq), posq, GL_DYNAMIC_DRAW);
+            glUseProgram(lineProgram);
+            glUniformMatrix4fv(loc_uMVP, 1, GL_FALSE, mvp.data());
+            glUniform4f(loc_uColor, 0.0f, 0.5f, 1.0f, 1.0f);
+            glUniform1f(loc_uPointSize, 12.0f);
+            glBindVertexArray(vaoPoints);
+            glDrawArrays(GL_POINTS, 0, 1);
+        }
+
+        // If requested, draw collision samples as small red points
+        if (showCollisions) {
+            const int samplesPerSegment = 12;
+            for (size_t i = 1; i < wps_draw.size(); ++i) {
+                Eigen::Vector3d p1(wps_draw[i-1].x, wps_draw[i-1].y, wps_draw[i-1].z);
+                Eigen::Vector3d p2(wps_draw[i].x, wps_draw[i].y, wps_draw[i].z);
+                for (int s = 0; s <= samplesPerSegment; ++s) {
+                    double t = static_cast<double>(s) / samplesPerSegment;
+                    Eigen::Vector3d pd = (1.0 - t) * p1 + t * p2;
+                    if (sim.env().isCollision(pd.x(), pd.y(), pd.z())) {
+                        float posc[3] = {static_cast<float>(pd.x()), static_cast<float>(pd.y()), static_cast<float>(pd.z())};
+                        glBindBuffer(GL_ARRAY_BUFFER, vboPoints);
+                        glBufferData(GL_ARRAY_BUFFER, sizeof(posc), posc, GL_DYNAMIC_DRAW);
+                        glUseProgram(lineProgram);
+                        glUniformMatrix4fv(loc_uMVP, 1, GL_FALSE, mvp.data());
+                        glUniform4f(loc_uColor, 1.0f, 0.25f, 0.25f, 1.0f);
+                        glUniform1f(loc_uPointSize, 6.0f);
+                        glBindVertexArray(vaoPoints);
+                        glDrawArrays(GL_POINTS, 0, 1);
+                    }
+                }
+            }
+        }
+
+        // Restore full framebuffer viewport and disable scissor so ImGui renders on top
+        glDisable(GL_SCISSOR_TEST);
         glViewport(0, 0, display_w, display_h);
-        glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
+
+        // Now let ImGui render its UI (which will be overlaid on top of the canvas)
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
         glfwSwapBuffers(window);
     }
+
+    // cleanup GL objects we created
+    if (vboPath) glDeleteBuffers(1, &vboPath);
+    if (vaoPath) glDeleteVertexArrays(1, &vaoPath);
+    if (vboPoints) glDeleteBuffers(1, &vboPoints);
+    if (vaoPoints) glDeleteVertexArrays(1, &vaoPoints);
+    if (lineProgram) glDeleteProgram(lineProgram);
 
     // cleanup
     ImGui_ImplOpenGL3_Shutdown();
