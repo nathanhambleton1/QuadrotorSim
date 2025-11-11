@@ -261,7 +261,8 @@ void main() {
         ImGui::Text("Quad pos: (%.2f, %.2f, %.2f)", pos.x(), pos.y(), pos.z());
 
         static float goal[3] = {6.0f, 2.0f, 1.5f};
-        if (ImGui::InputFloat3("Goal", goal)) {
+        // Use sliders so the user can click-drag to adjust the goal interactively
+        if (ImGui::SliderFloat3("Goal", goal, -10.0f, 10.0f)) {
             QuadState g;
             g.px = goal[0]; g.py = goal[1]; g.pz = goal[2];
             sim.setGoal(g);
@@ -293,7 +294,10 @@ void main() {
             snprintf(header, sizeof(header), "Obstacle %zu", i+1);
             if (ImGui::TreeNode(header)) {
                 float* posPtr = &obs_positions[i*3];
-                if (ImGui::InputFloat3("Position", posPtr)) {
+                // Use a unique label per obstacle so ImGui ids don't collide
+                char posLabel[64];
+                snprintf(posLabel, sizeof(posLabel), "Position##%zu", i);
+                if (ImGui::SliderFloat3(posLabel, posPtr, -10.0f, 10.0f)) {
                     sim.env().updateObstaclePosition(i, static_cast<double>(posPtr[0]), static_cast<double>(posPtr[1]), static_cast<double>(posPtr[2]));
                     sim.planPath();
                 }
