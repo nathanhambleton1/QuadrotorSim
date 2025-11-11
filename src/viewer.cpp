@@ -306,6 +306,9 @@ void main() {
         ImVec2 canvas_p1 = ImVec2(canvas_p0.x + canvas_sz.x, canvas_p0.y + canvas_sz.y);
 
     // We'll render the background and 3D scene into the canvas region using OpenGL.
+    // Draw a solid black background for the world canvas (window uses NoBackground so
+    // it would otherwise appear transparent). Use the window draw list while the
+    // window is active so the rect becomes part of ImGui's draw data.
     ImDrawList* draw_list = ImGui::GetWindowDrawList();
 
         // Orbit camera interaction: right-mouse drag to yaw/pitch, mouse wheel to zoom (when over canvas)
@@ -368,8 +371,13 @@ void main() {
         // depth buffer is fresh for this area.
         glEnable(GL_SCISSOR_TEST);
         glViewport(canvas_x, canvas_y, canvas_w, canvas_h);
-        glScissor(canvas_x, canvas_y, canvas_w, canvas_h);
-        glClear(GL_DEPTH_BUFFER_BIT);
+    glScissor(canvas_x, canvas_y, canvas_w, canvas_h);
+    // Clear the canvas region color to solid black and clear its depth so the
+    // 3D scene renders on a black background without overlaying ImGui draw lists.
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    // restore the global clear color used for full framebuffer clears (optional)
+    glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
 
     // Ensure correct depth state for 3D rendering. Some libraries (ImGui backends)
     // temporarily change GL state; make the depth test and writes explicit here so
@@ -392,6 +400,28 @@ void main() {
     Eigen::Vector3f camUp(0.0f, 0.0f, 1.0f);
     Eigen::Matrix4f viewGL = makeLookAt(camPosWorld, camTarget, camUp);
         Eigen::Matrix4f mvp = projGL * viewGL;
+
+        // Draw screen-space outlines for obstacles (black borders). We compute the
+        // projected screen radius by projecting a point offset along the camera's
+        // right vector so the border size matches the obstacle's apparent size.
+        {
+            ImDrawList* fg = ImGui::GetForegroundDrawList();
+            // camera basis for computing a right-direction offset in world space
+            Eigen::Vector3f fwd = (camTarget - camPosWorld).normalized();
+            Eigen::Vector3f right = fwd.cross(camUp).normalized();
+            const auto& obs_overlay = sim.env().obstacles();
+            for (const auto& o : obs_overlay) {
+                Eigen::Vector3f center(static_cast<float>(o.x), static_cast<float>(o.y), static_cast<float>(o.z));
+                auto pr = projectWorldToScreen(center, mvp, canvas_p0, canvas_sz);
+                if (!pr.first) continue;
+                Eigen::Vector3f rightPt = center + right * static_cast<float>(o.r);
+                auto pr2 = projectWorldToScreen(rightPt, mvp, canvas_p0, canvas_sz);
+                float rpx = 6.0f;
+                if (pr2.first) rpx = std::max(4.0f, fabs(pr2.second.x - pr.second.x));
+                // Draw a black circle outline centered on the projected obstacle
+                fg->AddCircle(pr.second, rpx, IM_COL32(0,0,0,255), 32, 2.5f);
+            }
+        }
 
         // Draw path as GL_LINE_STRIP
         const auto& wps_draw = sim.waypoints();
