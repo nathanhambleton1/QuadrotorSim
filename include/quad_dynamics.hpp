@@ -1,33 +1,25 @@
-
-
 #pragma once
 
 #include "types.hpp"
 #include <Eigen/Dense>
 
-// Quadrotor state layout (minimal model):
-// x = [px, py, pz, vx, vy, vz, yaw]^T
-//   px, py, pz: position in world frame (meters)
-//   vx, vy, vz: linear velocity in world frame (m/s)
-//   yaw: heading (radians)
-//
-// For a full model, state would be:
-// x = [px, py, pz, vx, vy, vz, roll, pitch, yaw, wx, wy, wz]^T
-//   roll, pitch, yaw: orientation (radians)
-//   wx, wy, wz: body angular rates (rad/s)
+// Minimal point-mass quadrotor model:
+// State:  [px, py, pz, vx, vy, vz, yaw]
+// Inputs: [tau_roll, tau_pitch, thrust, tau_yaw]
+// tau_* are "virtual forces" here to keep the model simple.
 
 class QuadDynamics {
 public:
     QuadDynamics();
 
-    // Compute state derivative \dot{x} for given state and control
+    // xdot = f(x, u)
     QuadState derivative(const QuadState& x, const ControlInput& u) const;
 
-    // Advance state by one time step using forward Euler integration
+    // Simple forward Euler integrator
     QuadState step(const QuadState& x, const ControlInput& u, double dt) const;
 
 private:
-    double m_mass; // quadrotor mass (kg)
-    double m_g;    // gravity (m/s^2)
-    Eigen::Vector3d g_; // gravity vector [0, 0, -g]
+    double m_mass; // kg
+    double m_g;    // m/s^2
+    Eigen::Vector3d g_; // [0, 0, -g]
 };

@@ -5,9 +5,9 @@
 #include "quad_dynamics.hpp"
 #include "controller_lqr.hpp"
 #include "types.hpp"
+
 #include <Eigen/Dense>
 #include <vector>
-#include <string>
 
 class Simulation {
 public:
@@ -17,25 +17,31 @@ public:
     void reset();
     void setStart(const QuadState& s);
     void setGoal(const QuadState& g);
+
     Environment& env();
     const Environment& env() const;
 
     // Planning
-    bool planPath(); // run RRT, fill m_waypoints
+    bool planPath();
 
-    // Stepping
+    // Step one simulation timestep
     void step(double dt);
 
     // Accessors
     const std::vector<Waypoint>& waypoints() const { return m_waypoints; }
     QuadState state() const { return m_state; }
-    Eigen::Vector3d position() const { return Eigen::Vector3d(m_state.px, m_state.py, m_state.pz); }
+    Eigen::Vector3d position() const {
+        return Eigen::Vector3d(m_state.px, m_state.py, m_state.pz);
+    }
 
     void setWaypointTolerance(double tol) { waypointTolerance_ = tol; }
 
 private:
-    Environment m_env;
-    PlannerRRT m_planner;
+    void updateCurrentWaypointIndex(const QuadState& x);
+    Waypoint currentTargetWaypoint(const QuadState& x) const;
+
+    Environment  m_env;
+    PlannerRRT   m_planner;
     QuadDynamics m_dynamics;
     ControllerLQR m_controller;
 
@@ -45,5 +51,7 @@ private:
 
     std::vector<Waypoint> m_waypoints;
     std::size_t m_currentWaypointIndex{0};
+
     double waypointTolerance_{0.2};
+    std::size_t lookaheadPoints_{5}; // how many waypoints ahead to aim
 };

@@ -1,9 +1,9 @@
-
 #pragma once
 
 #include <vector>
 #include <random>
 #include <limits>
+#include <Eigen/Dense>
 
 #include "types.hpp"
 #include "environment.hpp"
@@ -31,6 +31,7 @@ private:
     Waypoint sampleRandom();
     int nearestNode(const std::vector<Node>& nodes, const Waypoint& w) const;
     Waypoint steer(const Node& from, const Waypoint& to, double stepSize) const;
-    bool collisionFreeSegment(const Node& from, const Waypoint& to) const;
     std::vector<Waypoint> reconstructPath(const std::vector<Node>& nodes, int goalIndex) const;
+    std::vector<Waypoint> densifyPath(const std::vector<Waypoint>& coarse,
+                                      double maxSegmentLength) const;
 };

@@ -1,30 +1,26 @@
-
-#include "../include/environment.hpp"
+#include "environment.hpp"
 #include <cmath>
-
-
 
 Environment::Environment() {
     loadDefaultObstacles();
 }
 
-
 void Environment::clearObstacles() {
     m_obs.clear();
 }
 
-
 void Environment::loadDefaultObstacles() {
     m_obs.clear();
-    // Hardcoded spherical obstacles for testing the RRT planner
-    m_obs.push_back({2.0, 0.0, 1.0, 0.5});   // Obstacle 1
-    m_obs.push_back({4.0, 1.0, 1.0, 0.75});  // Obstacle 2
-    m_obs.push_back({3.0, -1.0, 0.8, 0.6});  // Obstacle 3
+    // Hardcoded spherical obstacles for testing
+    m_obs.push_back({2.0,  0.0, 1.0, 0.5});
+    m_obs.push_back({4.0,  1.0, 1.0, 0.75});
+    m_obs.push_back({3.0, -1.0, 0.8, 0.6});
 }
 
 bool Environment::isCollision(double x, double y, double z) const {
-    // Treat z < 0.0 as collision with the ground
+    // Ground at z = 0
     if (z < 0.0) return true;
+
     for (const auto& obs : m_obs) {
         double dx = x - obs.x;
         double dy = y - obs.y;
@@ -37,10 +33,12 @@ bool Environment::isCollision(double x, double y, double z) const {
     return false;
 }
 
-bool Environment::segmentInCollision(const Eigen::Vector3d& p1, const Eigen::Vector3d& p2, int samples) const {
+bool Environment::segmentInCollision(const Eigen::Vector3d& p1,
+                                     const Eigen::Vector3d& p2,
+                                     int samples) const {
     for (int i = 0; i <= samples; ++i) {
         double t = static_cast<double>(i) / samples;
-        Eigen::Vector3d p = (1 - t) * p1 + t * p2;
+        Eigen::Vector3d p = (1.0 - t) * p1 + t * p2;
         if (isCollision(p.x(), p.y(), p.z())) {
             return true;
         }
