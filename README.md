@@ -1,4 +1,4 @@
-# QuadrotorSim — In-depth documentation
+# QuadrotorSim Documentation
 
 This repository contains a compact quadrotor simulator used for teaching and rapid experimentation. It includes:
 
