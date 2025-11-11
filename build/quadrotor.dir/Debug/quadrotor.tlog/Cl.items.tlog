@@ -1,0 +1,6 @@
+C:\App Projects\QuadrotorSim\src\main.cpp;C:\App Projects\QuadrotorSim\build\quadrotor.dir\Debug\main.obj
+C:\App Projects\QuadrotorSim\src\quad_dynamics.cpp;C:\App Projects\QuadrotorSim\build\quadrotor.dir\Debug\quad_dynamics.obj
+C:\App Projects\QuadrotorSim\src\controller_lqr.cpp;C:\App Projects\QuadrotorSim\build\quadrotor.dir\Debug\controller_lqr.obj
+C:\App Projects\QuadrotorSim\src\planner_rrt.cpp;C:\App Projects\QuadrotorSim\build\quadrotor.dir\Debug\planner_rrt.obj
+C:\App Projects\QuadrotorSim\src\environment.cpp;C:\App Projects\QuadrotorSim\build\quadrotor.dir\Debug\environment.obj
+C:\App Projects\QuadrotorSim\src\utils.cpp;C:\App Projects\QuadrotorSim\build\quadrotor.dir\Debug\utils.obj

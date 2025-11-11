@@ -1,0 +1,10 @@
+^C:\APP PROJECTS\QUADROTORSIM\BUILD\CMAKEFILES\4565C625EA32712CD5AABDFFE58F0505\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/App Projects/QuadrotorSim" "-BC:/App Projects/QuadrotorSim/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "C:/App Projects/QuadrotorSim/build/quadrotor_project.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

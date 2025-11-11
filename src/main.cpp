@@ -1,61 +1,125 @@
+
+// Quadrotor Simulation Main
+//
+// This program sets up an environment, plans a path using RRT, and simulates a quadrotor following the path
+// using LQR control and quadrotor dynamics. The resulting trajectory is saved to CSV.
+
 #include <iostream>
 #include <vector>
-#include <chrono>
-
-#include "../include/types.hpp"
-#include "../include/environment.hpp"
-#include "../include/planner_rrt.hpp"
-#include "../include/quad_dynamics.hpp"
-#include "../include/controller_lqr.hpp"
-#include "../include/utils.hpp"
+#include <cmath>
+#include "types.hpp"
+#include "quad_dynamics.hpp"
+#include "controller_lqr.hpp"
+#include "environment.hpp"
+#include "planner_rrt.hpp"
+#include "utils.hpp"
 
 int main() {
-    std::cout << "Quadrotor sim skeleton starting...\n";
-
+    // Create environment
     Environment env;
-    QuadDynamics quad;
-    ControllerLQR ctrl;
-    PlannerRRT planner(env);
 
+    // Define start and goal states
     QuadState start;
-    start.px = 0; start.py = 0; start.pz = 0;
+    start.px = 0.0;
+    start.py = 0.0;
+    start.pz = 1.0;
+    // All other fields default to 0
 
     QuadState goal;
-    goal.px = 5; goal.py = 0; goal.pz = 2;
+    goal.px = 6.0;
+    goal.py = 2.0;
+    goal.pz = 1.5;
+    // goal.yaw = 0 by default
 
-    auto path = planner.plan(start, goal);
+    // Construct planner
+    PlannerRRT planner(env);
 
-    SimulationLogger logger;
+    // Plan path
+    std::vector<Waypoint> path = planner.plan(start, goal);
 
+    if (path.empty()) {
+        std::cerr << "[ERROR] Path planning failed: no path found." << std::endl;
+        return 1;
+    }
+    std::cout << "Planned path with " << path.size() << " waypoints." << std::endl;
+
+    // Construct dynamics and controller
+    QuadDynamics dynamics;
+    ControllerLQR controller;
+
+    // Simulation parameters
     double dt = 0.01;
-    const double sim_t = 5.0;
+    double totalTime = 30.0;
+    double waypointTolerance = 0.2;
+
+    std::vector<QuadState> trajectory;
+    trajectory.push_back(start);
 
     QuadState x = start;
-    size_t next_wp = 0;
+    std::size_t currentWaypointIndex = 0;
+    int numWaypoints = static_cast<int>(path.size());
 
-    for (double t = 0.0; t < sim_t; t += dt) {
-        // choose desired waypoint (simple)
-        QuadState x_des = goal;
-        if (next_wp < path.size()) {
-            x_des.px = path[next_wp].x;
-            x_des.py = path[next_wp].y;
-            x_des.pz = path[next_wp].z;
+    for (double t = 0.0; t < totalTime; t += dt) {
+        // Check if we’ve reached the current waypoint
+        if (currentWaypointIndex < path.size()) {
+            const Waypoint& wp = path[currentWaypointIndex];
+            double dx = wp.x - x.px;
+            double dy = wp.y - x.py;
+            double dz = wp.z - x.pz;
+            double dist = std::sqrt(dx*dx + dy*dy + dz*dz);
+
+            if (dist < waypointTolerance) {
+                // Move to next waypoint if any
+                if (currentWaypointIndex + 1 < path.size()) {
+                    currentWaypointIndex++;
+                    std::cout << "Reached waypoint " << currentWaypointIndex
+                              << " / " << (numWaypoints - 1) << std::endl;
+                }
+            }
         }
 
-        ControlInput u = ctrl.compute(x, x_des);
-        x = quad.step(x, u, dt);
+        // Choose desired state based on current waypoint (or goal if finished)
+        QuadState x_des = x; // start with current and overwrite position
+        if (currentWaypointIndex < path.size()) {
+            const Waypoint& wp = path[currentWaypointIndex];
+            x_des.px = wp.x;
+            x_des.py = wp.y;
+            x_des.pz = wp.z;
+        } else {
+            // if somehow beyond last waypoint, hold at goal
+            x_des.px = goal.px;
+            x_des.py = goal.py;
+            x_des.pz = goal.pz;
+        }
+        x_des.yaw = 0.0; // keep yaw target at 0
 
-        logger.push(x);
+        // Compute control
+        ControlInput u = controller.compute(x, x_des);
 
-        // advance waypoint if close
-        double dx = x.px - x_des.px;
-        double dy = x.py - x_des.py;
-        double dz = x.pz - x_des.pz;
-        double dist2 = dx*dx + dy*dy + dz*dz;
-        if (dist2 < 0.01 && next_wp + 1 < path.size()) next_wp++;
+        // Step dynamics
+        x = dynamics.step(x, u, dt);
+
+        // Log state
+        trajectory.push_back(x);
+
+        // Optional early exit: if at last waypoint and very close to goal, break
+        double dxg = goal.px - x.px;
+        double dyg = goal.py - x.py;
+        double dzg = goal.pz - x.pz;
+        double distGoal = std::sqrt(dxg*dxg + dyg*dyg + dzg*dzg);
+        if (currentWaypointIndex == path.size() - 1 && distGoal < waypointTolerance) {
+            std::cout << "Reached goal within tolerance at t = " << t << " s" << std::endl;
+            break;
+        }
     }
 
-    logger.save("plots/trajectory.csv");
-    std::cout << "Simulation finished. CSV written to plots/trajectory.csv\n";
+    // Write trajectory to CSV
+    bool ok = writeCSV("trajectory.csv", trajectory, dt);
+    if (ok) {
+        std::cout << "Saved trajectory to trajectory.csv" << std::endl;
+    } else {
+        std::cerr << "Failed to write trajectory.csv" << std::endl;
+    }
+
     return 0;
 }

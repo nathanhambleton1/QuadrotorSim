@@ -1,16 +1,10 @@
-#ifndef UTILS_HPP
-#define UTILS_HPP
+#pragma once
 
-#include <string>
 #include <vector>
+#include <string>
 #include "types.hpp"
 
-void writeCSV(const std::string& filename, const std::vector<QuadState>& traj);
-
-struct SimulationLogger {
-    void push(const QuadState& s) { data.push_back(s); }
-    void save(const std::string& filename) const { writeCSV(filename, data); }
-    std::vector<QuadState> data;
-};
-
-#endif // UTILS_HPP
+// Writes a trajectory to a CSV file. Returns true on success, false on failure.
+bool writeCSV(const std::string& filename,
+              const std::vector<QuadState>& traj,
+              double dt);
