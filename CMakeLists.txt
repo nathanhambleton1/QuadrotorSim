@@ -21,8 +21,12 @@ add_executable(quadrotor
 # find_package(Eigen3 REQUIRED)
 # target_link_libraries(quadrotor Eigen3::Eigen)
 
-# Viewer executable (optional)
-add_executable(viewer
+################################################################################
+# Viewer (optional) - build only when ImGui + GLFW (or user opt-in) are present
+################################################################################
+
+# Sources used by the viewer (always include the viewer glue code)
+set(VIEWER_SOURCES
     src/viewer.cpp
     src/simulation.cpp
     src/environment.cpp
@@ -32,16 +36,156 @@ add_executable(viewer
     src/utils.cpp
 )
 
-target_include_directories(viewer PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui
-    ${CMAKE_CURRENT_SOURCE_DIR}/external/glfw/include
-)
+# Detect a vendored ImGui in external/imgui
+set(IMGUI_FOUND OFF)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/imgui/imgui.h")
+    set(IMGUI_SOURCES
+        ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui/imgui.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui/imgui_draw.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui/imgui_widgets.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui/imgui_tables.cpp
+    )
 
-# On Windows link against glfw and the system OpenGL library. If you install
-# GLFW via vcpkg/choco or provide a system GLFW, make sure the GLFW library
-# is discoverable by the linker. You can also vendor the glfw sources into
-# external/glfw and add them to the build instead of linking a prebuilt lib.
-# Link only system OpenGL by default; linking GLFW is optional and depends on your setup.
-# If you have GLFW installed and want the full viewer, add the glfw library to this target.
-target_link_libraries(viewer PRIVATE opengl32)
+    # ImGui backend sources may be placed in external/imgui/backends/ or directly in external/imgui/
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/imgui/backends")
+        set(IMGUI_BACKENDS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/imgui/backends")
+    else()
+        set(IMGUI_BACKENDS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/imgui")
+    endif()
+
+    list(APPEND IMGUI_SOURCES
+        ${IMGUI_BACKENDS_DIR}/imgui_impl_glfw.cpp
+        ${IMGUI_BACKENDS_DIR}/imgui_impl_opengl3.cpp
+    )
+    list(APPEND VIEWER_SOURCES ${IMGUI_SOURCES})
+    set(IMGUI_FOUND ON)
+endif()
+
+# Prefer modern OpenGL target
+find_package(OpenGL REQUIRED)
+
+# Try to locate GLFW: prefer package config (vcpkg/debug), otherwise try to find a library
+find_package(glfw3 CONFIG QUIET)
+
+# Try to locate GLAD (loader) the same way - vcpkg provides a CMake target for glad
+find_package(glad CONFIG QUIET)
+
+# Prefer common imported target names that package configs (including vcpkg)
+# may create. Check several variants used by different packages.
+if(TARGET glfw)
+    set(GLFW_LINK_LIB glfw)
+elseif(TARGET glfw3)
+    set(GLFW_LINK_LIB glfw3)
+elseif(TARGET glfw::glfw)
+    set(GLFW_LINK_LIB glfw::glfw)
+elseif(TARGET glfw3::glfw)
+    set(GLFW_LINK_LIB glfw3::glfw)
+else()
+    # Fall back to searching for a raw library name on the system
+    find_library(GLFW_LIB NAMES glfw3 glfw)
+    if(GLFW_LIB)
+        set(GLFW_LINK_LIB ${GLFW_LIB})
+    else()
+        set(GLFW_LINK_LIB "")
+    endif()
+endif()
+
+# Detect glad target / library (so <glad/glad.h> is available at compile time)
+if(TARGET glad::glad)
+    set(GLAD_LINK_LIB glad::glad)
+elseif(TARGET glad)
+    set(GLAD_LINK_LIB glad)
+else()
+    find_library(GLAD_LIB NAMES glad)
+    if(GLAD_LIB)
+        set(GLAD_LINK_LIB ${GLAD_LIB})
+    else()
+        set(GLAD_LINK_LIB "")
+    endif()
+endif()
+
+# Default: enable viewer only if both ImGui sources and a GLFW library were found
+if(IMGUI_FOUND AND GLFW_LINK_LIB AND GLAD_LINK_LIB)
+    set(default_build_viewer ON)
+else()
+    set(default_build_viewer OFF)
+endif()
+
+option(BUILD_VIEWER "Build the OpenGL/ImGui viewer (requires GLFW + ImGui)" ${default_build_viewer})
+
+if(BUILD_VIEWER)
+    add_executable(viewer ${VIEWER_SOURCES})
+    target_include_directories(viewer PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui
+        ${IMGUI_BACKENDS_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/external/glfw/include
+    )
+
+    # Propagate include directories from imported targets (if available)
+    set(VIEWER_ADDITIONAL_INCLUDES "")
+    if(TARGET glfw::glfw)
+        get_target_property(_glfw_inc glfw::glfw INTERFACE_INCLUDE_DIRECTORIES)
+        if(_glfw_inc)
+            list(APPEND VIEWER_ADDITIONAL_INCLUDES ${_glfw_inc})
+        endif()
+    elseif(TARGET glfw3::glfw)
+        get_target_property(_glfw_inc glfw3::glfw INTERFACE_INCLUDE_DIRECTORIES)
+        if(_glfw_inc)
+            list(APPEND VIEWER_ADDITIONAL_INCLUDES ${_glfw_inc})
+        endif()
+    elseif(TARGET glfw3)
+        get_target_property(_glfw_inc glfw3 INTERFACE_INCLUDE_DIRECTORIES)
+        if(_glfw_inc)
+            list(APPEND VIEWER_ADDITIONAL_INCLUDES ${_glfw_inc})
+        endif()
+    elseif(TARGET glfw)
+        get_target_property(_glfw_inc glfw INTERFACE_INCLUDE_DIRECTORIES)
+        if(_glfw_inc)
+            list(APPEND VIEWER_ADDITIONAL_INCLUDES ${_glfw_inc})
+        endif()
+    endif()
+
+    if(TARGET glad::glad)
+        get_target_property(_glad_inc glad::glad INTERFACE_INCLUDE_DIRECTORIES)
+        if(_glad_inc)
+            list(APPEND VIEWER_ADDITIONAL_INCLUDES ${_glad_inc})
+        endif()
+    elseif(TARGET glad)
+        get_target_property(_glad_inc glad INTERFACE_INCLUDE_DIRECTORIES)
+        if(_glad_inc)
+            list(APPEND VIEWER_ADDITIONAL_INCLUDES ${_glad_inc})
+        endif()
+    endif()
+
+    if(VIEWER_ADDITIONAL_INCLUDES)
+        target_include_directories(viewer PRIVATE ${VIEWER_ADDITIONAL_INCLUDES})
+    endif()
+
+    # Force compile-time flags matching viewer.cpp checks so the full viewer is compiled
+    if(GLFW_LINK_LIB)
+        target_compile_definitions(viewer PRIVATE HAS_GLFW=1)
+    endif()
+    if(IMGUI_FOUND)
+        target_compile_definitions(viewer PRIVATE HAS_IMGUI=1)
+    endif()
+    if(GLAD_LINK_LIB)
+        target_compile_definitions(viewer PRIVATE HAS_GLAD=1)
+    endif()
+
+    # Link GLFW (either imported target or raw library) and OpenGL
+    if(TARGET glfw)
+        target_link_libraries(viewer PRIVATE glfw OpenGL::GL)
+    elseif(GLFW_LINK_LIB)
+        target_link_libraries(viewer PRIVATE ${GLFW_LINK_LIB} OpenGL::GL)
+    else()
+        message(FATAL_ERROR "BUILD_VIEWER requested but GLFW library not found. Install GLFW (e.g. via vcpkg) or provide external/glfw.")
+    endif()
+
+    # Link GLAD if found (vcpkg/glad provides an imported target or a library)
+    if(GLAD_LINK_LIB)
+        target_link_libraries(viewer PRIVATE ${GLAD_LINK_LIB})
+    endif()
+else()
+    message(STATUS "Viewer not built: missing ImGui or GLFW. To enable, put ImGui under external/imgui and install GLFW (vcpkg), or set -DBUILD_VIEWER=ON to force build.")
+endif()

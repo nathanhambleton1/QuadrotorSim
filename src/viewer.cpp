@@ -11,7 +11,18 @@
 
 // Conditional includes so the project can build even if GLFW/ImGui are not installed
 #if defined(__has_include)
+// Prefer including glad first (if available) and prevent GLFW from
+// pulling in the system OpenGL headers by defining GLFW_INCLUDE_NONE.
+// This avoids conflicts when using glad from vcpkg.
+#  if __has_include(<glad/glad.h>)
+#    include <glad/glad.h>
+#    define HAS_GL 1
+#    define HAS_GLAD 1
+#  endif
 #  if __has_include(<GLFW/glfw3.h>)
+#    if !defined(GLFW_INCLUDE_NONE)
+#      define GLFW_INCLUDE_NONE
+#    endif
 #    include <GLFW/glfw3.h>
 #    define HAS_GLFW 1
 #  endif
@@ -20,11 +31,6 @@
 #    include "imgui_impl_glfw.h"
 #    include "imgui_impl_opengl3.h"
 #    define HAS_IMGUI 1
-#  endif
-#  if __has_include(<glad/glad.h>)
-#    include <glad/glad.h>
-#    define HAS_GL 1
-#    define HAS_GLAD 1
 #  endif
 #endif
 
@@ -52,6 +58,15 @@ int main() {
         return -1;
     }
     glfwMakeContextCurrent(window);
+    // Initialize GL function loader (glad) after making the context current.
+#if defined(HAS_GLAD)
+    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+        printf("Failed to initialize GLAD\n");
+        glfwDestroyWindow(window);
+        glfwTerminate();
+        return -1;
+    }
+#endif
     glfwSwapInterval(1); // vsync
 
     // 2. ImGui init
@@ -145,8 +160,8 @@ int main() {
         float originY = canvas_p1.y - 50;
 
         // draw obstacles (top-down x-y)
-        const auto& obs = sim.env().obstacles();
-        for (const auto& o : obs) {
+        const auto& obstacles = sim.env().obstacles();
+        for (const auto& o : obstacles) {
             ImVec2 c = worldToScreen(Eigen::Vector3d(o.x, o.y, o.z), originX, originY, scale);
             draw_list->AddCircle(c, static_cast<float>(o.r) * scale, IM_COL32(255, 0, 0, 255), 32, 2.0f);
         }

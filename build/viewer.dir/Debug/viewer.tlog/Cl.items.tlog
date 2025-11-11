@@ -5,3 +5,9 @@ C:\App Projects\QuadrotorSim\src\planner_rrt.cpp;C:\App Projects\QuadrotorSim\bu
 C:\App Projects\QuadrotorSim\src\controller_lqr.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\controller_lqr.obj
 C:\App Projects\QuadrotorSim\src\quad_dynamics.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\quad_dynamics.obj
 C:\App Projects\QuadrotorSim\src\utils.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\utils.obj
+C:\App Projects\QuadrotorSim\external\imgui\imgui.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\imgui.obj
+C:\App Projects\QuadrotorSim\external\imgui\imgui_draw.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\imgui_draw.obj
+C:\App Projects\QuadrotorSim\external\imgui\imgui_widgets.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\imgui_widgets.obj
+C:\App Projects\QuadrotorSim\external\imgui\imgui_tables.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\imgui_tables.obj
+C:\App Projects\QuadrotorSim\external\imgui\backends\imgui_impl_glfw.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\imgui_impl_glfw.obj
+C:\App Projects\QuadrotorSim\external\imgui\backends\imgui_impl_opengl3.cpp;C:\App Projects\QuadrotorSim\build\viewer.dir\Debug\imgui_impl_opengl3.obj

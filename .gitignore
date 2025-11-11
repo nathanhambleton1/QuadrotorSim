@@ -1,0 +1,42 @@
+# Visual Studio / CMake / build artifacts
+
+# Build directories
+/build/
+
+# CMake files
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+
+# Visual Studio files
+*.sln
+*.vcxproj*
+*.suo
+*.user
+*.userosscache
+*.opensdf
+*.VC.db
+.vs/
+
+# Build outputs
+Debug/
+Release/
+x64/
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+
+# IDE folders
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Logs and temporary
+*.log
