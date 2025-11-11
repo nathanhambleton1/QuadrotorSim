@@ -1,0 +1,2338 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      The system is: Windows - 10.0.26100 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/"
+    found: "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      MSBuild version 17.14.23+b0019275e for .NET Framework
+      Build started 11/11/2025 6:06:14 PM.
+      
+      Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\4.1.2\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdC.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdC.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TC /FC /errorReport:queue CMakeCCompilerId.c
+        CMakeCCompilerId.c
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
+        CompilerIdC.vcxproj -> C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\4.1.2\\CompilerIdC\\CompilerIdC.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_C_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate".
+      Done Building Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\4.1.2\\CompilerIdC\\CompilerIdC.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:00.32
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+      
+      The C compiler identification is MSVC, found in:
+        C:/App Projects/QuadrotorSim/build_test/CMakeFiles/4.1.2/CompilerIdC/CompilerIdC.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:103 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/lld-link.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/lld-link.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/lld-link"
+      - "C:/Program Files/Common Files/Autodesk Shared/lld-link.com"
+      - "C:/Program Files/Common Files/Autodesk Shared/lld-link.exe"
+      - "C:/Program Files/Common Files/Autodesk Shared/lld-link"
+      - "C:/Program Files/MATLAB/R2025b/bin/lld-link.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/lld-link.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/lld-link"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/lld-link"
+      - "C:/Users/nhamb/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/nhamb/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Roaming/npm/lld-link"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.com"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_MT"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "mt"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/mt"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/mt.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/mt.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/mt"
+      - "C:/Windows/System32/mt.com"
+      - "C:/Windows/System32/mt.exe"
+      - "C:/Windows/System32/mt"
+      - "C:/Windows/mt.com"
+      - "C:/Windows/mt.exe"
+      - "C:/Windows/mt"
+      - "C:/Windows/System32/wbem/mt.com"
+      - "C:/Windows/System32/wbem/mt.exe"
+      - "C:/Windows/System32/wbem/mt"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt"
+      - "C:/Windows/System32/OpenSSH/mt.com"
+      - "C:/Windows/System32/OpenSSH/mt.exe"
+      - "C:/Windows/System32/OpenSSH/mt"
+      - "C:/Program Files/dotnet/mt.com"
+      - "C:/Program Files/dotnet/mt.exe"
+      - "C:/Program Files/dotnet/mt"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/mt.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/mt.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/mt"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt"
+      - "C:/Program Files/Git/cmd/mt.com"
+      - "C:/Program Files/Git/cmd/mt.exe"
+      - "C:/Program Files/Git/cmd/mt"
+      - "C:/Program Files/nodejs/mt.com"
+      - "C:/Program Files/nodejs/mt.exe"
+      - "C:/Program Files/nodejs/mt"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/mt.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/mt.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/mt"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/mt.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/mt.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/mt"
+      - "C:/Program Files/Common Files/Autodesk Shared/mt.com"
+      - "C:/Program Files/Common Files/Autodesk Shared/mt.exe"
+      - "C:/Program Files/Common Files/Autodesk Shared/mt"
+      - "C:/Program Files/MATLAB/R2025b/bin/mt.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/mt.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/mt"
+      - "C:/Program Files/MATLAB/R2025a/bin/mt.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/mt.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/mt"
+      - "C:/Program Files/CMake/bin/mt.com"
+      - "C:/Program Files/CMake/bin/mt.exe"
+      - "C:/Program Files/CMake/bin/mt"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/mt.com"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/mt.exe"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/mt"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/mt"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/mt.com"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/mt.exe"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/mt"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/mt.com"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/mt.exe"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/mt"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/mt.com"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/mt.exe"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/mt"
+      - "C:/Users/nhamb/AppData/Roaming/npm/mt.com"
+      - "C:/Users/nhamb/AppData/Roaming/npm/mt.exe"
+      - "C:/Users/nhamb/AppData/Roaming/npm/mt"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.com"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt.exe"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/mt"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lib"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.com"
+    found: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lib.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/"
+    found: "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      MSBuild version 17.14.23+b0019275e for .NET Framework
+      Build started 11/11/2025 6:06:14 PM.
+      
+      Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\4.1.2\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
+      PrepareForBuild:
+        Creating directory "Debug\\".
+        Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+        Creating directory "Debug\\CompilerIdCXX.tlog\\".
+      InitializeBuildStatus:
+        Creating "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+        Touching "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+      ClCompile:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc143.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+        CompilerIdCXX.vcxproj -> C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\4.1.2\\CompilerIdCXX\\CompilerIdCXX.exe
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_CXX_COMPILER=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Deleting file "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+        Touching "Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate".
+      Done Building Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\4.1.2\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets).
+      
+      Build succeeded.
+          0 Warning(s)
+          0 Error(s)
+      
+      Time Elapsed 00:00:00.33
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+      
+      The CXX compiler identification is MSVC, found in:
+        C:/App Projects/QuadrotorSim/build_test/CMakeFiles/4.1.2/CompilerIdCXX/CompilerIdCXX.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+    searched_directories:
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/lld-link"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/lld-link.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/lld-link.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/lld-link"
+      - "C:/Program Files/Common Files/Autodesk Shared/lld-link.com"
+      - "C:/Program Files/Common Files/Autodesk Shared/lld-link.exe"
+      - "C:/Program Files/Common Files/Autodesk Shared/lld-link"
+      - "C:/Program Files/MATLAB/R2025b/bin/lld-link.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/lld-link.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/lld-link"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/lld-link"
+      - "C:/Program Files/CMake/bin/lld-link.com"
+      - "C:/Program Files/CMake/bin/lld-link.exe"
+      - "C:/Program Files/CMake/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/lld-link"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/lld-link.com"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/lld-link"
+      - "C:/Users/nhamb/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/nhamb/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Roaming/npm/lld-link"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.com"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link.exe"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineRCCompiler.cmake:40 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Platform/Windows-MSVC.cmake:574 (enable_language)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Platform/Windows-MSVC.cmake:547 (__windows_compiler_msvc_enable_rc)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Platform/Windows-MSVC-C.cmake:5 (__windows_compiler_msvc)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeCInformation.cmake:48 (include)"
+      - "CMakeLists.txt:3 (project)"
+    mode: "program"
+    variable: "CMAKE_RC_COMPILER"
+    description: "RC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "rc"
+    candidate_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files/CMake/sbin/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/quadrotor_project/bin/"
+      - "C:/Program Files (x86)/quadrotor_project/sbin/"
+      - "C:/Program Files (x86)/quadrotor_project/"
+    searched_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/rc.com"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/rc.exe"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/rc"
+      - "C:/Windows/System32/rc.com"
+      - "C:/Windows/System32/rc.exe"
+      - "C:/Windows/System32/rc"
+      - "C:/Windows/rc.com"
+      - "C:/Windows/rc.exe"
+      - "C:/Windows/rc"
+      - "C:/Windows/System32/wbem/rc.com"
+      - "C:/Windows/System32/wbem/rc.exe"
+      - "C:/Windows/System32/wbem/rc"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc"
+      - "C:/Windows/System32/OpenSSH/rc.com"
+      - "C:/Windows/System32/OpenSSH/rc.exe"
+      - "C:/Windows/System32/OpenSSH/rc"
+      - "C:/Program Files/dotnet/rc.com"
+      - "C:/Program Files/dotnet/rc.exe"
+      - "C:/Program Files/dotnet/rc"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/rc.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/rc.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/rc"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc"
+      - "C:/Program Files/Git/cmd/rc.com"
+      - "C:/Program Files/Git/cmd/rc.exe"
+      - "C:/Program Files/Git/cmd/rc"
+      - "C:/Program Files/nodejs/rc.com"
+      - "C:/Program Files/nodejs/rc.exe"
+      - "C:/Program Files/nodejs/rc"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/rc.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/rc.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/rc"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/rc.com"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/rc.exe"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/rc"
+      - "C:/Program Files/Common Files/Autodesk Shared/rc.com"
+      - "C:/Program Files/Common Files/Autodesk Shared/rc.exe"
+      - "C:/Program Files/Common Files/Autodesk Shared/rc"
+      - "C:/Program Files/MATLAB/R2025b/bin/rc.com"
+      - "C:/Program Files/MATLAB/R2025b/bin/rc.exe"
+      - "C:/Program Files/MATLAB/R2025b/bin/rc"
+      - "C:/Program Files/MATLAB/R2025a/bin/rc.com"
+      - "C:/Program Files/MATLAB/R2025a/bin/rc.exe"
+      - "C:/Program Files/MATLAB/R2025a/bin/rc"
+      - "C:/Program Files/CMake/bin/rc.com"
+      - "C:/Program Files/CMake/bin/rc.exe"
+      - "C:/Program Files/CMake/bin/rc"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/rc.com"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/rc.exe"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/rc"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/rc.com"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/rc.exe"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/rc"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/rc.com"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/rc.exe"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/rc"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/rc.com"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/rc.exe"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/rc"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/rc.com"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/rc.exe"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/rc"
+      - "C:/Users/nhamb/AppData/Roaming/npm/rc.com"
+      - "C:/Users/nhamb/AppData/Roaming/npm/rc.exe"
+      - "C:/Users/nhamb/AppData/Roaming/npm/rc"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc.com"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc.exe"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/rc"
+      - "C:/Program Files/bin/rc.com"
+      - "C:/Program Files/bin/rc.exe"
+      - "C:/Program Files/bin/rc"
+      - "C:/Program Files/sbin/rc.com"
+      - "C:/Program Files/sbin/rc.exe"
+      - "C:/Program Files/sbin/rc"
+      - "C:/Program Files/rc.com"
+      - "C:/Program Files/rc.exe"
+      - "C:/Program Files/rc"
+      - "C:/Program Files (x86)/bin/rc.com"
+      - "C:/Program Files (x86)/bin/rc.exe"
+      - "C:/Program Files (x86)/bin/rc"
+      - "C:/Program Files (x86)/sbin/rc.com"
+      - "C:/Program Files (x86)/sbin/rc.exe"
+      - "C:/Program Files (x86)/sbin/rc"
+      - "C:/Program Files (x86)/rc.com"
+      - "C:/Program Files (x86)/rc.exe"
+      - "C:/Program Files (x86)/rc"
+      - "C:/Program Files/CMake/bin/rc.com"
+      - "C:/Program Files/CMake/bin/rc.exe"
+      - "C:/Program Files/CMake/bin/rc"
+      - "C:/Program Files/CMake/sbin/rc.com"
+      - "C:/Program Files/CMake/sbin/rc.exe"
+      - "C:/Program Files/CMake/sbin/rc"
+      - "C:/Program Files/CMake/rc.com"
+      - "C:/Program Files/CMake/rc.exe"
+      - "C:/Program Files/CMake/rc"
+      - "C:/Program Files (x86)/quadrotor_project/bin/rc.com"
+      - "C:/Program Files (x86)/quadrotor_project/bin/rc.exe"
+      - "C:/Program Files (x86)/quadrotor_project/bin/rc"
+      - "C:/Program Files (x86)/quadrotor_project/sbin/rc.com"
+      - "C:/Program Files (x86)/quadrotor_project/sbin/rc.exe"
+      - "C:/Program Files (x86)/quadrotor_project/sbin/rc"
+      - "C:/Program Files (x86)/quadrotor_project/rc.com"
+      - "C:/Program Files (x86)/quadrotor_project/rc.exe"
+      - "C:/Program Files (x86)/quadrotor_project/rc"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/quadrotor_project"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/quadrotor_project"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-rr5thk"
+      binary: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-rr5thk"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-rr5thk'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_8435a.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.23+b0019275e for .NET Framework
+        Build started 11/11/2025 6:06:15 PM.
+        
+        Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-rr5thk\\cmTC_8435a.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_8435a.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-rr5thk\\Debug\\".
+          Creating directory "cmTC_8435a.dir\\Debug\\cmTC_8435a.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_8435a.dir\\Debug\\cmTC_8435a.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_8435a.dir\\Debug\\cmTC_8435a.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_8435a.dir\\Debug\\\\" /Fd"cmTC_8435a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35220 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_8435a.dir\\Debug\\\\" /Fd"cmTC_8435a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          CMakeCCompilerABI.c
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-rr5thk\\Debug\\cmTC_8435a.exe" /INCREMENTAL /ILK:"cmTC_8435a.dir\\Debug\\cmTC_8435a.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-rr5thk/Debug/cmTC_8435a.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-rr5thk/Debug/cmTC_8435a.lib" /MACHINE:X64  /machine:x64 cmTC_8435a.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_8435a.vcxproj -> C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-rr5thk\\Debug\\cmTC_8435a.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_8435a.dir\\Debug\\cmTC_8435a.tlog\\unsuccessfulbuild".
+          Touching "cmTC_8435a.dir\\Debug\\cmTC_8435a.tlog\\cmTC_8435a.lastbuildstate".
+        Done Building Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-rr5thk\\cmTC_8435a.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:00.31
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'C': C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake:36 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Running the C compiler's linker: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.44.35220.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-vlak1s"
+      binary: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-vlak1s"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-vlak1s'
+        
+        Run Build Command(s): "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_2190f.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        MSBuild version 17.14.23+b0019275e for .NET Framework
+        Build started 11/11/2025 6:06:15 PM.
+        
+        Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-vlak1s\\cmTC_2190f.vcxproj" on node 1 (default targets).
+        PrepareForBuild:
+          Creating directory "cmTC_2190f.dir\\Debug\\".
+          Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
+          Creating directory "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-vlak1s\\Debug\\".
+          Creating directory "cmTC_2190f.dir\\Debug\\cmTC_2190f.tlog\\".
+        InitializeBuildStatus:
+          Creating "cmTC_2190f.dir\\Debug\\cmTC_2190f.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_2190f.dir\\Debug\\cmTC_2190f.tlog\\unsuccessfulbuild".
+        ClCompile:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_2190f.dir\\Debug\\\\" /Fd"cmTC_2190f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35220 for x64
+          Copyright (C) Microsoft Corporation.  All rights reserved.
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_2190f.dir\\Debug\\\\" /Fd"cmTC_2190f.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          CMakeCXXCompilerABI.cpp
+        Link:
+          C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-vlak1s\\Debug\\cmTC_2190f.exe" /INCREMENTAL /ILK:"cmTC_2190f.dir\\Debug\\cmTC_2190f.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-vlak1s/Debug/cmTC_2190f.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/App Projects/QuadrotorSim/build_test/CMakeFiles/CMakeScratch/TryCompile-vlak1s/Debug/cmTC_2190f.lib" /MACHINE:X64  /machine:x64 cmTC_2190f.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_2190f.vcxproj -> C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-vlak1s\\Debug\\cmTC_2190f.exe
+        FinalizeBuildStatus:
+          Deleting file "cmTC_2190f.dir\\Debug\\cmTC_2190f.tlog\\unsuccessfulbuild".
+          Touching "cmTC_2190f.dir\\Debug\\cmTC_2190f.tlog\\cmTC_2190f.lastbuildstate".
+        Done Building Project "C:\\App Projects\\QuadrotorSim\\build_test\\CMakeFiles\\CMakeScratch\\TryCompile-vlak1s\\cmTC_2190f.vcxproj" (default targets).
+        
+        Build succeeded.
+            0 Warning(s)
+            0 Error(s)
+        
+        Time Elapsed 00:00:00.32
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'CXX': C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake:36 (message)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Running the CXX compiler's linker: "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.44.35220.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:68 (find_package)"
+    name: "glfw3"
+    configs:
+      -
+        filename: "glfw3Config.cmake"
+        kind: "cmake"
+      -
+        filename: "glfw3-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "glfw3"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/pkgRedirects/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/pkgRedirects/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/dotnet/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/dotnet/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Git/cmd/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Git/cmd/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/nodejs/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/nodejs/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Common Files/Autodesk Shared/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Common Files/Autodesk Shared/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025b/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025b/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025a/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025a/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/particle/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/particle/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/GitHubDesktop/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/GitHubDesktop/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Muse Hub/lib/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Muse Hub/lib/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/npm/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/npm/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/glfw3Config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/glfw3-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/quadrotor_project"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/quadrotor_project"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:71 (find_package)"
+    name: "glad"
+    configs:
+      -
+        filename: "gladConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "glad-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "glad"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/pkgRedirects/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/App Projects/QuadrotorSim/build_test/CMakeFiles/pkgRedirects/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/wbem/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/WindowsPowerShell/v1.0/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Windows/System32/OpenSSH/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/dotnet/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/dotnet/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Git/cmd/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Git/cmd/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/nodejs/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/nodejs/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Common Files/Autodesk Shared/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/Common Files/Autodesk Shared/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025b/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025b/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025a/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/MATLAB/R2025a/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/particle/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/particle/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/GitHubDesktop/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/GitHubDesktop/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Muse Hub/lib/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Local/Muse Hub/lib/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/npm/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/npm/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files/CMake/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/gladConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "C:/Program Files (x86)/glad-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/quadrotor_project"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/quadrotor_project"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "CMakeLists.txt:85 (find_library)"
+    mode: "library"
+    variable: "GLFW_LIB"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "glfw3"
+      - "glfw"
+    candidate_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/lib/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/lib/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/lib/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/quadrotor_project/lib/"
+      - "C:/Program Files (x86)/quadrotor_project/"
+      - "C:/Program Files (x86)/quadrotor_project/bin/"
+      - "/bin/"
+    searched_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/lib/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/lib/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/lib/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/quadrotor_project/lib/"
+      - "C:/Program Files (x86)/quadrotor_project/"
+      - "C:/Program Files (x86)/quadrotor_project/bin/"
+      - "/bin/"
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/lib/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/lib/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/lib/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/quadrotor_project/lib/"
+      - "C:/Program Files (x86)/quadrotor_project/"
+      - "C:/Program Files (x86)/quadrotor_project/bin/"
+      - "/bin/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/quadrotor_project"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/quadrotor_project"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "C:/Program Files (x86)/quadrotor_project/bin"
+        - "C:/Program Files/CMake/bin"
+        - "/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "CMakeLists.txt:99 (find_library)"
+    mode: "library"
+    variable: "GLAD_LIB"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "glad"
+    candidate_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/lib/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/lib/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/lib/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/quadrotor_project/lib/"
+      - "C:/Program Files (x86)/quadrotor_project/"
+      - "C:/Program Files (x86)/quadrotor_project/bin/"
+      - "/bin/"
+    searched_directories:
+      - "C:/Program Files/Eclipse Adoptium/jdk-17.0.15.6-hotspot/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/emulator/"
+      - "C:/Users/nhamb/AppData/Local/Android/Sdk/platform-tools/"
+      - "C:/Program Files/Common Files/Autodesk Shared/"
+      - "C:/Program Files/MATLAB/R2025b/bin/"
+      - "C:/Program Files/MATLAB/R2025a/bin/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Users/nhamb/AppData/Local/particle/bin/"
+      - "C:/Users/nhamb/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/nhamb/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/nhamb/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/nhamb/AppData/Local/Muse Hub/lib/"
+      - "C:/Users/nhamb/AppData/Roaming/npm/"
+      - "C:/Users/nhamb/AppData/Roaming/Code/User/globalStorage/github.copilot-chat/debugCommand/"
+      - "C:/Program Files/lib/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/lib/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/lib/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/quadrotor_project/lib/"
+      - "C:/Program Files (x86)/quadrotor_project/"
+      - "C:/Program Files (x86)/quadrotor_project/bin/"
+      - "/bin/"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Program Files\\MATLAB\\R2025b\\bin"
+        - "C:\\Program Files\\MATLAB\\R2025a\\bin"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\particle\\bin"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\emulator"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Android\\Sdk\\platform-tools"
+        - "C:\\Program Files\\Common Files\\Autodesk Shared\\"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\nhamb\\AppData\\Local\\Muse Hub\\lib"
+        - "C:\\Users\\nhamb\\AppData\\Roaming\\npm"
+        - "c:\\Users\\nhamb\\AppData\\Roaming\\Code\\User\\globalStorage\\github.copilot-chat\\debugCommand"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/quadrotor_project"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/quadrotor_project"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "C:/Program Files (x86)/quadrotor_project/bin"
+        - "C:/Program Files/CMake/bin"
+        - "/bin"
+...

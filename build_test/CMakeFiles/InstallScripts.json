@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/App Projects/QuadrotorSim/build_test/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
