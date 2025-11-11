@@ -371,6 +371,19 @@ void main() {
         glScissor(canvas_x, canvas_y, canvas_w, canvas_h);
         glClear(GL_DEPTH_BUFFER_BIT);
 
+    // Ensure correct depth state for 3D rendering. Some libraries (ImGui backends)
+    // temporarily change GL state; make the depth test and writes explicit here so
+    // geometry is occluded correctly according to camera depth.
+    // Use standard GL depth ordering: near < far (smaller depth = closer), so
+    // use GL_LESS and clear depth to 1.0. Also ensure depth range is default.
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);     // standard: pass fragments that are closer
+    glDepthMask(GL_TRUE);     // enable depth writes
+    glDepthRange(0.0, 1.0);
+    glClearDepth(1.0);
+    // Disable blending for opaque 3D primitives; ImGui will re-enable blending for UI.
+    glDisable(GL_BLEND);
+
         // Build camera/projection matching the canvas aspect
         float fov = 45.0f;
         float aspect_canvas = (canvas_w > 0 && canvas_h > 0) ? (static_cast<float>(canvas_w) / static_cast<float>(canvas_h)) : 4.0f/3.0f;
@@ -394,8 +407,15 @@ void main() {
             glBufferData(GL_ARRAY_BUFFER, pathVerts.size() * sizeof(float), pathVerts.data(), GL_DYNAMIC_DRAW);
             glUseProgram(lineProgram);
             glUniformMatrix4fv(loc_uMVP, 1, GL_FALSE, mvp.data());
+            // draw the path as an opaque green line and ensure depth writes are enabled
             glUniform4f(loc_uColor, 0.0f, 1.0f, 0.0f, 1.0f);
+            // small point size uniform (not used by lines but keeps shader state sane)
+            if (loc_uPointSize >= 0) glUniform1f(loc_uPointSize, 1.0f);
             glBindVertexArray(vaoPath);
+            // make sure depth testing and depth writes are enabled so the line writes into
+            // the depth buffer and correctly occludes/occluded by other geometry
+            glEnable(GL_DEPTH_TEST);
+            glDepthMask(GL_TRUE);
             glDrawArrays(GL_LINE_STRIP, 0, static_cast<GLsizei>(pathVerts.size() / 3));
         }
 
@@ -412,6 +432,9 @@ void main() {
             float pointSize = static_cast<float>(o.r) * 50.0f;
             glUniform1f(loc_uPointSize, pointSize);
             glBindVertexArray(vaoPoints);
+            // ensure obstacles also participate in depth testing/writes
+            glEnable(GL_DEPTH_TEST);
+            glDepthMask(GL_TRUE);
             glDrawArrays(GL_POINTS, 0, 1);
         }
 
@@ -426,6 +449,9 @@ void main() {
             glUniform4f(loc_uColor, 0.0f, 0.5f, 1.0f, 1.0f);
             glUniform1f(loc_uPointSize, 12.0f);
             glBindVertexArray(vaoPoints);
+            // ensure quad marker writes depth
+            glEnable(GL_DEPTH_TEST);
+            glDepthMask(GL_TRUE);
             glDrawArrays(GL_POINTS, 0, 1);
         }
 
@@ -447,7 +473,10 @@ void main() {
                         glUniform4f(loc_uColor, 1.0f, 0.25f, 0.25f, 1.0f);
                         glUniform1f(loc_uPointSize, 6.0f);
                         glBindVertexArray(vaoPoints);
-                        glDrawArrays(GL_POINTS, 0, 1);
+                            // ensure collision sample points write depth
+                            glEnable(GL_DEPTH_TEST);
+                            glDepthMask(GL_TRUE);
+                            glDrawArrays(GL_POINTS, 0, 1);
                     }
                 }
             }
