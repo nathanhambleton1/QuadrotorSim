@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.10)
+
 project(quadrotor_project)
 
 set(CMAKE_CXX_STANDARD 17)
 
 include_directories(include)
+include_directories(external/eigen/eigen-3.4.0)
 
 add_executable(quadrotor
     src/main.cpp
