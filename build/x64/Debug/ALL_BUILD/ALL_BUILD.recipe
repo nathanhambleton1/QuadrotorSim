@@ -8,6 +8,9 @@
       <FullPath>C:\App Projects\QuadrotorSim\build\Debug\quadrotor.exe</FullPath>
     </ProjectOutput>
     <ProjectOutput>
+      <FullPath>C:\App Projects\QuadrotorSim\build\Debug\viewer.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
       <FullPath>C:\App Projects\QuadrotorSim\build\x64\Debug\ALL_BUILD</FullPath>
     </ProjectOutput>
   </ProjectOutputs>

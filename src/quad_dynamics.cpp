@@ -7,6 +7,7 @@
 QuadDynamics::QuadDynamics() {
     m_mass = 1.0; // 1 kg point-mass
     m_g = 9.81;   // gravity (m/s^2)
+    g_ = Eigen::Vector3d(0.0, 0.0, -m_g);
 }
 
 
@@ -21,22 +22,23 @@ QuadState QuadDynamics::derivative(const QuadState& x, const ControlInput& u) co
     xdot.py = x.vy;
     xdot.pz = x.vz;
 
-    // Linear accelerations (very simplified):
-    // tau_roll directly accelerates vx, tau_pitch directly accelerates vy
-    // thrust is a vertical acceleration command that must overcome gravity
-    xdot.vx = u.tau_roll;              // placeholder mapping
-    xdot.vy = u.tau_pitch;             // placeholder mapping
-    xdot.vz = u.thrust - m_g;          // thrust minus gravity
+    // --- Explicit force/acceleration model ---
+    // Control input as force in world frame (simplified)
+    Eigen::Vector3d force(u.tau_roll, u.tau_pitch, u.thrust); // treat as force for this model
+    Eigen::Vector3d acc = force / m_mass + g_; // m * v_dot = F + mg
+    xdot.vx = acc.x();
+    xdot.vy = acc.y();
+    xdot.vz = acc.z();
 
-    // Attitude and angular rates (simplified placeholders)
-    xdot.roll = x.wx;
-    xdot.pitch = x.wy;
-    xdot.yaw = x.wz;
+    // --- Yaw dynamics (optional, for report completeness) ---
+    xdot.yaw = u.tau_yaw; // tau_yaw as commanded yaw-rate (dummy)
 
-    // Angular accelerations: only tau_yaw affects wz
-    xdot.wx = 0.0;
-    xdot.wy = 0.0;
-    xdot.wz = u.tau_yaw;
+    // --- Placeholders for full attitude (not simulated here) ---
+    // xdot.roll = 0.0;
+    // xdot.pitch = 0.0;
+    // xdot.wx = 0.0;
+    // xdot.wy = 0.0;
+    // xdot.wz = 0.0;
 
     return xdot;
 }
@@ -46,18 +48,19 @@ QuadState QuadDynamics::derivative(const QuadState& x, const ControlInput& u) co
 // This is a placeholder integrator; can be replaced with RK4 or other methods later.
 QuadState QuadDynamics::step(const QuadState& x, const ControlInput& u, double dt) const {
     QuadState xdot = derivative(x, u);
-    QuadState x_next;
-    x_next.px = x.px + xdot.px * dt;
-    x_next.py = x.py + xdot.py * dt;
-    x_next.pz = x.pz + xdot.pz * dt;
-    x_next.vx = x.vx + xdot.vx * dt;
-    x_next.vy = x.vy + xdot.vy * dt;
-    x_next.vz = x.vz + xdot.vz * dt;
-    x_next.roll = x.roll + xdot.roll * dt;
-    x_next.pitch = x.pitch + xdot.pitch * dt;
-    x_next.yaw = x.yaw + xdot.yaw * dt;
-    x_next.wx = x.wx + xdot.wx * dt;
-    x_next.wy = x.wy + xdot.wy * dt;
-    x_next.wz = x.wz + xdot.wz * dt;
+    QuadState x_next = x;
+    x_next.px += xdot.px * dt;
+    x_next.py += xdot.py * dt;
+    x_next.pz += xdot.pz * dt;
+    x_next.vx += xdot.vx * dt;
+    x_next.vy += xdot.vy * dt;
+    x_next.vz += xdot.vz * dt;
+    x_next.yaw += xdot.yaw * dt;
+    // Placeholders for full attitude (not simulated)
+    // x_next.roll += xdot.roll * dt;
+    // x_next.pitch += xdot.pitch * dt;
+    // x_next.wx += xdot.wx * dt;
+    // x_next.wy += xdot.wy * dt;
+    // x_next.wz += xdot.wz * dt;
     return x_next;
 }

@@ -366,6 +366,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\App Projects\QuadrotorSim\src\planner_rrt.cpp" />
     <ClCompile Include="C:\App Projects\QuadrotorSim\src\environment.cpp" />
     <ClCompile Include="C:\App Projects\QuadrotorSim\src\utils.cpp" />
+    <ClCompile Include="C:\App Projects\QuadrotorSim\src\simulation.cpp" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

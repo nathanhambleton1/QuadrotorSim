@@ -2,10 +2,10 @@
 	"artifacts" : 
 	[
 		{
-			"path" : "RelWithDebInfo/quadrotor.exe"
+			"path" : "Release/viewer.exe"
 		},
 		{
-			"path" : "RelWithDebInfo/quadrotor.pdb"
+			"path" : "Release/viewer.pdb"
 		}
 	],
 	"backtrace" : 1,
@@ -14,7 +14,9 @@
 		"commands" : 
 		[
 			"add_executable",
-			"include_directories"
+			"target_link_libraries",
+			"include_directories",
+			"target_include_directories"
 		],
 		"files" : 
 		[
@@ -28,19 +30,31 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 10,
+				"line" : 25,
 				"parent" : 0
 			},
 			{
 				"command" : 1,
+				"file" : 0,
+				"line" : 47,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
 				"file" : 0,
 				"line" : 7,
 				"parent" : 0
 			},
 			{
-				"command" : 1,
+				"command" : 2,
 				"file" : 0,
 				"line" : 8,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 35,
 				"parent" : 0
 			}
 		]
@@ -51,18 +65,26 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /Zi /O2 /Ob1 /DNDEBUG -std:c++17"
+					"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /O2 /Ob2 /DNDEBUG -std:c++17"
 				}
 			],
 			"includes" : 
 			[
 				{
-					"backtrace" : 2,
+					"backtrace" : 3,
 					"path" : "C:/App Projects/QuadrotorSim/include"
 				},
 				{
-					"backtrace" : 3,
+					"backtrace" : 4,
 					"path" : "C:/App Projects/QuadrotorSim/external/eigen/eigen-3.4.0"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "C:/App Projects/QuadrotorSim/external/imgui"
+				},
+				{
+					"backtrace" : 5,
+					"path" : "C:/App Projects/QuadrotorSim/external/glfw/include"
 				}
 			],
 			"language" : "CXX",
@@ -81,7 +103,8 @@
 				2,
 				3,
 				4,
-				5
+				5,
+				6
 			]
 		}
 	],
@@ -91,22 +114,27 @@
 			"id" : "ZERO_CHECK::@6890427a1f51a3e7e1df"
 		}
 	],
-	"id" : "quadrotor::@6890427a1f51a3e7e1df",
+	"id" : "viewer::@6890427a1f51a3e7e1df",
 	"link" : 
 	{
 		"commandFragments" : 
 		[
 			{
-				"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /Zi /O2 /Ob1 /DNDEBUG",
+				"fragment" : "/DWIN32 /D_WINDOWS /W3 /GR /EHsc /MD /O2 /Ob2 /DNDEBUG",
 				"role" : "flags"
 			},
 			{
-				"fragment" : "/machine:x64 /debug /INCREMENTAL",
+				"fragment" : "/machine:x64 /INCREMENTAL:NO",
 				"role" : "flags"
 			},
 			{
 				"fragment" : "/subsystem:console",
 				"role" : "flags"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "opengl32.lib",
+				"role" : "libraries"
 			},
 			{
 				"fragment" : "kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib",
@@ -115,8 +143,8 @@
 		],
 		"language" : "CXX"
 	},
-	"name" : "quadrotor",
-	"nameOnDisk" : "quadrotor.exe",
+	"name" : "viewer",
+	"nameOnDisk" : "viewer.exe",
 	"paths" : 
 	{
 		"build" : ".",
@@ -133,7 +161,8 @@
 				2,
 				3,
 				4,
-				5
+				5,
+				6
 			]
 		}
 	],
@@ -142,19 +171,19 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/main.cpp",
+			"path" : "src/viewer.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/quad_dynamics.cpp",
+			"path" : "src/simulation.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/controller_lqr.cpp",
+			"path" : "src/environment.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{
@@ -166,7 +195,13 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "src/environment.cpp",
+			"path" : "src/controller_lqr.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 1,
+			"compileGroupIndex" : 0,
+			"path" : "src/quad_dynamics.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{

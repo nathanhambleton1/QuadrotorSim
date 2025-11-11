@@ -178,6 +178,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <Project>{E97EEE36-E306-3102-AA4E-5A54EAF9F591}</Project>
       <Name>quadrotor</Name>
     </ProjectReference>
+    <ProjectReference Include="C:\App Projects\QuadrotorSim\build\viewer.vcxproj">
+      <Project>{53345070-F5EC-33E1-A72B-76C2CE9C06FF}</Project>
+      <Name>viewer</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

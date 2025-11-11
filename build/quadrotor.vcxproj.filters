@@ -19,6 +19,9 @@
     <ClCompile Include="C:\App Projects\QuadrotorSim\src\utils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\App Projects\QuadrotorSim\src\simulation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\App Projects\QuadrotorSim\CMakeLists.txt" />

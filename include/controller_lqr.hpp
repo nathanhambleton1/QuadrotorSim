@@ -3,21 +3,21 @@
 
 #include "types.hpp"
 
+
+#include <Eigen/Dense>
+
 class ControllerLQR {
 public:
+    ControllerLQR(double mass);
     ControllerLQR();
 
-    // Compute control input given current and desired state
+    // Compute LQR control input given current and desired state vectors
+    Eigen::Vector3d computeControl(const Eigen::VectorXd& x, const Eigen::VectorXd& x_des) const;
+
+    // Compute ControlInput given QuadState
     ControlInput compute(const QuadState& x, const QuadState& x_des) const;
 
 private:
-    // PD gains for position and yaw
-    double m_kp_xy;
-    double m_kd_xy;
-    double m_kp_z;
-    double m_kd_z;
-    double m_kp_yaw;
-    double m_kd_yaw;
-    // Gravity constant
-    double m_g;
+    double mass_;
+    Eigen::Matrix<double, 3, 6> K_;
 };
