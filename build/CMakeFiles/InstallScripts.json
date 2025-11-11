@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/App Projects/QuadrotorSim/build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

@@ -1,4 +1,0 @@
-C:/App Projects/QuadrotorSim/build/CMakeFiles/quadrotor.dir
-C:/App Projects/QuadrotorSim/build/CMakeFiles/viewer.dir
-C:/App Projects/QuadrotorSim/build/CMakeFiles/ALL_BUILD.dir
-C:/App Projects/QuadrotorSim/build/CMakeFiles/ZERO_CHECK.dir
