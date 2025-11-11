@@ -27,6 +27,13 @@ public:
     // Update obstacle radius at runtime
     void updateObstacle(std::size_t idx, double r);
 
+    // Update obstacle position at runtime
+    void updateObstaclePosition(std::size_t idx, double x, double y, double z);
+
+    // Add or remove obstacles at runtime
+    void addObstacle(double x, double y, double z, double r);
+    void removeObstacle(std::size_t idx);
+
 private:
     std::vector<SphereObstacle> m_obs;
 };

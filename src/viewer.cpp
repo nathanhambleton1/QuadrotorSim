@@ -271,20 +271,58 @@ void main() {
             sim.planPath();
         }
 
-        // Obstacle radius sliders (one per obstacle)
+        // Obstacle controls (position + radius) - one group per obstacle
         const auto& obs = sim.env().obstacles();
         static std::vector<float> obs_radii;
-        if (obs_radii.size() != obs.size()) {
+        // flat array: x,y,z,x,y,z,...
+        static std::vector<float> obs_positions;
+        if (obs_radii.size() != obs.size() || obs_positions.size() != obs.size() * 3) {
             obs_radii.resize(obs.size());
-            for (size_t i = 0; i < obs.size(); ++i) obs_radii[i] = static_cast<float>(obs[i].r);
-        }
-        for (size_t i = 0; i < obs.size(); ++i) {
-            char label[64];
-            snprintf(label, sizeof(label), "Obs%zu radius", i+1);
-            if (ImGui::SliderFloat(label, &obs_radii[i], 0.1f, 2.0f)) {
-                sim.env().updateObstacle(i, static_cast<double>(obs_radii[i]));
-                sim.planPath();
+            obs_positions.resize(obs.size() * 3);
+            for (size_t i = 0; i < obs.size(); ++i) {
+                obs_radii[i] = static_cast<float>(obs[i].r);
+                obs_positions[i*3 + 0] = static_cast<float>(obs[i].x);
+                obs_positions[i*3 + 1] = static_cast<float>(obs[i].y);
+                obs_positions[i*3 + 2] = static_cast<float>(obs[i].z);
             }
+        }
+
+        int removedIdx = -1;
+        for (size_t i = 0; i < obs.size(); ++i) {
+            char header[64];
+            snprintf(header, sizeof(header), "Obstacle %zu", i+1);
+            if (ImGui::TreeNode(header)) {
+                float* posPtr = &obs_positions[i*3];
+                if (ImGui::InputFloat3("Position", posPtr)) {
+                    sim.env().updateObstaclePosition(i, static_cast<double>(posPtr[0]), static_cast<double>(posPtr[1]), static_cast<double>(posPtr[2]));
+                    sim.planPath();
+                }
+
+                char rlabel[64];
+                snprintf(rlabel, sizeof(rlabel), "Radius##%zu", i);
+                if (ImGui::SliderFloat(rlabel, &obs_radii[i], 0.05f, 5.0f)) {
+                    sim.env().updateObstacle(i, static_cast<double>(obs_radii[i]));
+                    sim.planPath();
+                }
+
+                ImGui::SameLine();
+                if (ImGui::Button("Remove")) {
+                    removedIdx = static_cast<int>(i);
+                }
+
+                ImGui::TreePop();
+            }
+        }
+
+        if (removedIdx >= 0) {
+            sim.env().removeObstacle(static_cast<std::size_t>(removedIdx));
+            sim.planPath();
+        }
+
+        if (ImGui::Button("Add Obstacle")) {
+            // Add a default obstacle in front of the scene
+            sim.env().addObstacle(3.0, 1.5, 1.0, 0.5);
+            sim.planPath();
         }
 
         // Show collisions checkbox

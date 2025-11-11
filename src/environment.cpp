@@ -56,3 +56,23 @@ void Environment::updateObstacle(std::size_t idx, double r) {
         m_obs[idx].r = r;
     }
 }
+
+void Environment::updateObstaclePosition(std::size_t idx, double x, double y, double z) {
+    if (idx < m_obs.size()) {
+        m_obs[idx].x = x;
+        m_obs[idx].y = y;
+        m_obs[idx].z = z;
+    }
+}
+
+void Environment::addObstacle(double x, double y, double z, double r) {
+    SphereObstacle s;
+    s.x = x; s.y = y; s.z = z; s.r = r;
+    m_obs.push_back(s);
+}
+
+void Environment::removeObstacle(std::size_t idx) {
+    if (idx < m_obs.size()) {
+        m_obs.erase(m_obs.begin() + static_cast<long>(idx));
+    }
+}
