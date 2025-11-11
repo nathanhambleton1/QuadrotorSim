@@ -1,10 +1,3 @@
-
-// Quadrotor Simulation Main
-//
-// This program runs several scenarios: it sets up an environment, plans a path using the
-// built-in RRT planner via the Simulation class, simulates the quadrotor following the path
-// using LQR control and quadrotor dynamics, and saves the resulting trajectory to CSV.
-
 #include <iostream>
 #include <vector>
 #include <cmath>
@@ -16,7 +9,7 @@ int main() {
     // Simulation parameters
     double dt = 0.01;
     double totalTime = 30.0;
-    double waypointTolerance = 0.2;
+    double waypointTolerance = 0.3;  // Slightly increased tolerance
 
     struct Scenario {
         std::string name;
@@ -35,6 +28,7 @@ int main() {
         Simulation sim;
         if (scenario.useObstacles) {
             sim.env().loadDefaultObstacles();
+            std::cout << "Loaded " << sim.env().obstacles().size() << " obstacles" << std::endl;
         } else {
             sim.env().clearObstacles();
         }
@@ -49,6 +43,9 @@ int main() {
         sim.setGoal(goal);
         sim.setWaypointTolerance(waypointTolerance);
 
+        std::cout << "Planning path from (" << start.px << ", " << start.py << ", " << start.pz 
+                  << ") to (" << goal.px << ", " << goal.py << ", " << goal.pz << ")" << std::endl;
+
         bool okPlan = sim.planPath();
         if (!okPlan) {
             std::cerr << "[ERROR] Path planning failed: no path found for scenario " << scenario.name << std::endl;
@@ -57,23 +54,42 @@ int main() {
 
         const auto& path = sim.waypoints();
         std::cout << "Planned path with " << path.size() << " waypoints." << std::endl;
+        
+        // Print waypoints for debugging
+        for (size_t i = 0; i < path.size(); ++i) {
+            std::cout << "  Waypoint " << i << ": (" << path[i].x << ", " << path[i].y << ", " << path[i].z << ")" << std::endl;
+        }
 
         std::vector<QuadState> trajectory;
         trajectory.push_back(sim.state());
 
+        bool reachedGoal = false;
         for (double t = 0.0; t < totalTime; t += dt) {
             sim.step(dt);
             QuadState x = sim.state();
             trajectory.push_back(x);
 
+            // Check if reached goal
             double dxg = goal.px - x.px;
             double dyg = goal.py - x.py;
             double dzg = goal.pz - x.pz;
             double distGoal = std::sqrt(dxg*dxg + dyg*dyg + dzg*dzg);
+            
             if (distGoal < waypointTolerance) {
                 std::cout << "Reached goal within tolerance at t = " << t << " s" << std::endl;
+                reachedGoal = true;
                 break;
             }
+            
+            // Print progress every second
+            if (std::fmod(t, 1.0) < dt) {
+                std::cout << "t = " << t << "s, position = (" << x.px << ", " << x.py << ", " << x.pz 
+                          << "), dist to goal = " << distGoal << std::endl;
+            }
+        }
+
+        if (!reachedGoal) {
+            std::cout << "Did not reach goal within " << totalTime << " seconds" << std::endl;
         }
 
         std::string filename = "traj_" + scenario.name + ".csv";

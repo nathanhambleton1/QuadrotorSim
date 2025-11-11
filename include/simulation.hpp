@@ -7,6 +7,7 @@
 #include "types.hpp"
 #include <Eigen/Dense>
 #include <vector>
+#include <string>
 
 class Simulation {
 public:

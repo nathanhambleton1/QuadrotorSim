@@ -1,9 +1,8 @@
-
 #include <cmath>
 #include <random>
+#include <algorithm>
 #include "planner_rrt.hpp"
 
-// Constructor: initializes RNG with a random device
 PlannerRRT::PlannerRRT(const Environment& env)
     : m_env(env)
 {
@@ -11,10 +10,10 @@ PlannerRRT::PlannerRRT(const Environment& env)
     m_rng = std::mt19937(rd());
 }
 
-// Sample a random waypoint within a fixed 3D bounding box
 Waypoint PlannerRRT::sampleRandom() {
-    std::uniform_real_distribution<double> distX(0.0, 10.0);
-    std::uniform_real_distribution<double> distY(-3.0, 3.0);
+    // More focused sampling around the workspace
+    std::uniform_real_distribution<double> distX(-2.0, 8.0);  // Expanded but more reasonable
+    std::uniform_real_distribution<double> distY(-2.0, 4.0);
     std::uniform_real_distribution<double> distZ(0.5, 3.0);
     Waypoint w;
     w.x = distX(m_rng);
@@ -23,7 +22,6 @@ Waypoint PlannerRRT::sampleRandom() {
     return w;
 }
 
-// Find the index of the node nearest to waypoint w
 int PlannerRRT::nearestNode(const std::vector<Node>& nodes, const Waypoint& w) const {
     int nearestIdx = -1;
     double minDist2 = std::numeric_limits<double>::max();
@@ -40,7 +38,6 @@ int PlannerRRT::nearestNode(const std::vector<Node>& nodes, const Waypoint& w) c
     return nearestIdx;
 }
 
-// Steer from 'from' toward 'to' by at most stepSize
 Waypoint PlannerRRT::steer(const Node& from, const Waypoint& to, double stepSize) const {
     double dx = to.x - from.x;
     double dy = to.y - from.y;
@@ -56,9 +53,8 @@ Waypoint PlannerRRT::steer(const Node& from, const Waypoint& to, double stepSize
     return result;
 }
 
-// Check if the straight segment from 'from' to 'to' is collision-free
 bool PlannerRRT::collisionFreeSegment(const Node& from, const Waypoint& to) const {
-    const int numSamples = 20;
+    const int numSamples = 50;  // Increased for better collision checking
     for (int i = 1; i <= numSamples; ++i) {
         double t = static_cast<double>(i) / numSamples;
         double x = from.x + t * (to.x - from.x);
@@ -71,7 +67,6 @@ bool PlannerRRT::collisionFreeSegment(const Node& from, const Waypoint& to) cons
     return true;
 }
 
-// Reconstruct the path from goalIndex back to root, then reverse
 std::vector<Waypoint> PlannerRRT::reconstructPath(const std::vector<Node>& nodes, int goalIndex) const {
     std::vector<Waypoint> path;
     int idx = goalIndex;
@@ -84,60 +79,82 @@ std::vector<Waypoint> PlannerRRT::reconstructPath(const std::vector<Node>& nodes
     return path;
 }
 
-
-
-// Plan a path from start to goal using RRT
 std::vector<Waypoint> PlannerRRT::plan(const QuadState& start, const QuadState& goal) {
-    constexpr int maxIterations = 1000;
-    constexpr double stepSize = 0.7;
-    constexpr double goalThreshold = 0.6;
+    constexpr int maxIterations = 2000;  // Increased iterations
+    constexpr double stepSize = 0.4;     // Smaller step size for smoother paths
+    constexpr double goalThreshold = 0.5;
+    
     std::vector<Node> nodes;
     // Add start node
     nodes.push_back(Node{start.px, start.py, start.pz, -1});
+    
     int goalIdx = -1;
-    for (int iter = 0; iter < maxIterations; ++iter) {
-        // With some probability, sample the goal directly (goal bias)
+    
+    for (int iter = 0; iter < maxIterations && goalIdx == -1; ++iter) {
+        // Increased goal bias to 25% for faster convergence
         Waypoint rand_wpt;
-        if ((iter % 10) == 0) {
+        if ((iter % 4) == 0) {  // 25% goal bias
             rand_wpt = {goal.px, goal.py, goal.pz};
         } else {
             rand_wpt = sampleRandom();
         }
+        
         int nearest = nearestNode(nodes, rand_wpt);
         if (nearest < 0) continue;
+        
         Waypoint new_wpt = steer(nodes[nearest], rand_wpt, stepSize);
-        // Collision check: use Environment's segmentInCollision
+        
+        // Use the environment's segment collision check
         Eigen::Vector3d from(nodes[nearest].x, nodes[nearest].y, nodes[nearest].z);
         Eigen::Vector3d to(new_wpt.x, new_wpt.y, new_wpt.z);
+        
         if (!m_env.segmentInCollision(from, to)) {
-            // Add new node
             nodes.push_back(Node{new_wpt.x, new_wpt.y, new_wpt.z, nearest});
             int newIdx = static_cast<int>(nodes.size()) - 1;
+            
             // Check if goal is reached
             double dx = new_wpt.x - goal.px;
             double dy = new_wpt.y - goal.py;
             double dz = new_wpt.z - goal.pz;
             double distGoal = std::sqrt(dx*dx + dy*dy + dz*dz);
+            
             if (distGoal < goalThreshold) {
-                // Add goal as a node if segment is collision-free
                 Eigen::Vector3d goalVec(goal.px, goal.py, goal.pz);
                 if (!m_env.segmentInCollision(to, goalVec)) {
                     nodes.push_back(Node{goal.px, goal.py, goal.pz, newIdx});
                     goalIdx = static_cast<int>(nodes.size()) - 1;
-                    break;
                 }
             }
         }
     }
+    
     std::vector<Waypoint> path;
     if (goalIdx != -1) {
         path = reconstructPath(nodes, goalIdx);
+        
+        // Path smoothing - remove unnecessary waypoints
+        if (path.size() > 2) {
+            std::vector<Waypoint> smoothedPath;
+            smoothedPath.push_back(path[0]);
+            
+            for (size_t i = 1; i < path.size() - 1; ++i) {
+                Eigen::Vector3d prev(smoothedPath.back().x, smoothedPath.back().y, smoothedPath.back().z);
+                Eigen::Vector3d next(path[i+1].x, path[i+1].y, path[i+1].z);
+                
+                if (m_env.segmentInCollision(prev, next)) {
+                    // Keep this waypoint if direct connection causes collision
+                    smoothedPath.push_back(path[i]);
+                }
+            }
+            
+            smoothedPath.push_back(path.back());
+            path = smoothedPath;
+        }
     } else {
         // Fallback: just return start and goal
         path.push_back({start.px, start.py, start.pz});
         path.push_back({goal.px, goal.py, goal.pz});
     }
+    
     return path;
 }
-
-
