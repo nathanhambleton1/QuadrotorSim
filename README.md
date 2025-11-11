@@ -130,25 +130,114 @@ Planner parameters (in code): `maxIterations`, `stepSize`, `goalThreshold` — c
 
 Use these CSVs to generate plots for the report (3D trajectory, XY map with obstacles, time histories).
 
-## File-by-file overview (short)
+## File-by-file (detailed)
+
+Below is a more detailed description of what each header and source contains and the key functions you may want to look at when preparing the report or extending the project.
 
 - include/
-  - `types.hpp` — `QuadState`, `ControlInput` PODs.
-  - `controller_lqr.hpp` — controller API.
-  - `planner_rrt.hpp` — RRT planner API.
-  - `environment.hpp` — obstacle types and collision queries.
-  - `quad_dynamics.hpp` — dynamics + integrator declarations.
-  - `simulation.hpp` — top-level simulation class.
-  - `utils.hpp` — CSV writer, helpers.
+  - `types.hpp`
+    - Defines `QuadState` and `ControlInput` PODs used across the codebase. `QuadState` contains position (px,py,pz), velocity (vx,vy,vz), orientation (roll,pitch,yaw) and body rates (wx,wy,wz). `ControlInput` contains thrust and virtual torques (tau_roll, tau_pitch, tau_yaw).
+
+  - `controller_lqr.hpp`
+    - Declares `ControllerLQR` with constructors and two main methods:
+      - `Eigen::Vector3d computeControl(const Eigen::VectorXd& x, const Eigen::VectorXd& x_des) const;` — low-level compute returning thrust/x/y components.
+      - `ControlInput compute(const QuadState& x, const QuadState& x_des) const;` — convenience wrapper producing `ControlInput` used by the dynamics.
+    - Implementation detail: the class stores a 3x6 gain matrix `K_` and a `mass_` parameter.
+
+  - `planner_rrt.hpp`
+    - Declares `PlannerRRT` and helper types (`Waypoint`, `Node`). Public API:
+      - `PlannerRRT(const Environment& env);` — constructor that stores a reference to the environment for collision checks.
+      - `std::vector<Waypoint> plan(const QuadState& start, const QuadState& goal);` — returns a densified waypoint list.
+
+  - `environment.hpp`
+    - Defines `SphereObstacle` and `Environment` class. Key APIs used by planner:
+      - `bool isCollision(double x, double y, double z) const;`
+      - `bool segmentInCollision(const Eigen::Vector3d& p1, const Eigen::Vector3d& p2, int samples = 20) const;`
+      - Management: `addObstacle`, `removeObstacle`, `loadDefaultObstacles`, `clearObstacles`.
+
+  - `quad_dynamics.hpp`
+    - Declares the quadrotor dynamic model and a step integrator used by the simulator. Typical functions:
+      - `QuadState step(const QuadState& x, const ControlInput& u, double dt);` — advances state by dt using the implemented integrator.
+
+  - `simulation.hpp`
+    - Top-level `Simulation` class that ties planner, controller and dynamics together. Important methods:
+      - `bool planPath();` — calls the planner and stores waypoints.
+      - `void step(double dt);` — simulation tick: selects a lookahead waypoint, computes control and advances dynamics.
+      - `void setStart(...)`, `void setGoal(...)`, `void reset()`.
+
+  - `utils.hpp`
+    - Utility functions such as `bool writeCSV(const std::string& filename, const std::vector<QuadState>& traj, double dt);` and obstacle CSV writers.
 
 - src/
-  - `controller_lqr.cpp` — fixed-gain controller implementation.
-  - `planner_rrt.cpp` — RRT implementation (sampling, steering, collision checks, densify).
-  - `environment.cpp` — obstacle management and collision checks.
-  - `quad_dynamics.cpp` — step integrator and dynamics model.
-  - `simulation.cpp` — simulation loop and waypoint tracking.
-  - `main.cpp` — example scenarios and CSV logging (entrypoint).
-  - `utils.cpp` — CSV writing utilities.
+  - `controller_lqr.cpp`
+    - Implements the fixed-gain controller. Key points:
+      - `K_` is initialized with hand-designed gains (PD-like). The control law used is u = -K * (x - x_des) with gravity compensation applied to the thrust component and final saturation via `saturate(...)`.
+      - The file contains `computeControl` and the `compute` wrapper that converts `QuadState` into Eigen vectors.
+
+  - `planner_rrt.cpp`
+    - RRT planner implementation with the following functions:
+      - `sampleRandom()` — samples within a hard-coded 3D bounding box.
+      - `nearestNode(...)` — linear nearest search over nodes.
+      - `steer(...)` — move toward sampled point by `stepSize`.
+      - `segmentInCollision(...)` checks through environment before adding an edge.
+      - `reconstructPath(...)` and `densifyPath(...)` — produces final waypoint list used by the controller.
+    - Parameters such as `maxIterations`, `stepSize`, and `goalThreshold` are defined near the top of `plan(...)` and can be tuned.
+
+  - `environment.cpp`
+    - Implements obstacle storage and the collision-checking helpers used by the planner. `loadDefaultObstacles()` is convenient for demos and `segmentInCollision(...)` samples collision along a segment.
+
+  - `quad_dynamics.cpp`
+    - Implements the physics used in `step(...)`. The exact integrator and model are in this file (Euler or RK4-style). This module converts `ControlInput` into acceleration/torque effects and integrates the state.
+
+  - `simulation.cpp`
+    - Contains the simulation loop used by `main.cpp`. Important behaviors:
+      - Calls `m_planner.plan(m_start, m_goal)` and stores `m_waypoints`.
+      - Tracks `m_currentWaypointIndex` and selects a lookahead waypoint (`currentTargetWaypoint(...)`) for the controller.
+      - Computes `u = m_controller.compute(x, x_des)` and steps dynamics via `m_dynamics.step(x, u, dt)`.
+      - Writes checkpoints via `utils::writeCSV` from `main.cpp`.
+
+  - `main.cpp`
+    - Example entrypoint that runs several scenarios (baseline, obstacles, highgoal). Sets up environment (default obstacles or clear), calls `sim.planPath()`, runs the tick loop and writes `traj_<scenario>.csv` files.
+
+  - `utils.cpp`
+    - CSV writing utilities for trajectories and obstacles. Useful when creating figures for the report.
+
+## Project completion checklist (Track 1 mapping)
+
+This checklist maps the course Track 1 requirements to the repository artifacts and current completion status. Use it to prepare the final submission and the short report.
+
+- Requirement: Control algorithm (e.g., LQR) implemented and used to stabilize/track the quadrotor.
+  - Implemented: Yes (fixed-gain LQR-style PD controller).
+  - Key files: `include/controller_lqr.hpp`, `src/controller_lqr.cpp`.
+  - Notes: Gains are hard-coded in `controller_lqr.cpp`. If you want to present a computed LQR, add an ARE solver or compute K offline and document it in the report.
+
+- Requirement: Planning algorithm (trajectory or path planner) implemented to avoid obstacles.
+  - Implemented: Yes (RRT).
+  - Key files: `include/planner_rrt.hpp`, `src/planner_rrt.cpp`.
+  - Notes: Planner uses `Environment::segmentInCollision(...)` to ensure edges are collision-free. Returned path is densified for tracking.
+
+- Requirement: Simulation that ties dynamics, planner, and controller to produce collision-free trajectories.
+  - Implemented: Yes.
+  - Key files: `include/simulation.hpp`, `src/simulation.cpp`, `src/quad_dynamics.cpp`, `src/environment.cpp`.
+  - Notes: `main.cpp` contains example scenarios and writes trajectory CSVs for analysis.
+
+- Requirement: Evidence / results (plots, logs, CSVs) for the report.
+  - Implemented: Partially — code writes CSVs via `src/utils.cpp`, but CSVs/plots are not yet added to the repo.
+  - Key files: `src/utils.cpp`, `main.cpp` (which triggers CSV writing).
+  - Next action: Run `quadrotor` to produce example `traj_<scenario>.csv` files and generate plots (I can do this for you).
+
+- Requirement: Final report (≤6 pages two-column) describing methods and results.
+  - Implemented: No (report missing). The README now documents what to include.
+  - Next action: Draft the LaTeX (IEEE two-column) report, include plots from CSVs, and export PDF for submission.
+
+Checklist summary:
+
+- Code for control + planning + simulation: PRESENT
+- Collision checking with obstacles: PRESENT
+- CSV output for trajectories: PRESENT (writer implemented, artifacts not produced yet)
+- Final written report (PDF): MISSING — required before submission
+
+If you'd like, I can run the headless `quadrotor` scenarios, produce the CSVs, generate figures (3D trajectory + top-down), and draft the 6-page LaTeX report with those figures. Tell me which scenarios you want to include (default: all three from `main.cpp`) and I'll run/build and attach the artifacts.
 
 ## Preparing the course report (what to include)
 
