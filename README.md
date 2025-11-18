@@ -1,4 +1,6 @@
-﻿# QuadrotorSim — Documentation
+https://github.com/user-attachments/assets/724a550a-998c-4e17-91e0-73dfc19b1bd0
+
+ # QuadrotorSim — Documentation
 
 This repository provides a compact quadrotor simulation environment used for teaching and rapid experimentation. It implements a simple dynamics model, an RRT planner for collision-free path planning, an LQR-style controller for tracking, and a small ImGui-based viewer for visualization.
 
