@@ -1,4 +1,4 @@
-https://github.com/user-attachments/assets/db126b61-e186-4ee9-8105-748f6db2b8b0
+https://github.com/user-attachments/assets/724a550a-998c-4e17-91e0-73dfc19b1bd0
 
  # QuadrotorSim — Documentation
 
