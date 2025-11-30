@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <string>
 #include <Eigen/Dense>
 
 struct SphereObstacle {
@@ -33,6 +34,9 @@ public:
     // Add or remove obstacles at runtime
     void addObstacle(double x, double y, double z, double r);
     void removeObstacle(std::size_t idx);
+
+    // Export obstacles to CSV file with header: cx,cy,cz,r
+    void writeObstaclesCSV(const std::string& filename) const;
 
 private:
     std::vector<SphereObstacle> m_obs;

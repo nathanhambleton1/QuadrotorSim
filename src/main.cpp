@@ -11,6 +11,7 @@
 #include "types.hpp"
 #include "simulation.hpp"
 #include "utils.hpp"
+#include "plotting.hpp"
 
 int main() {
     double dt = 0.01;
@@ -35,6 +36,8 @@ int main() {
         Simulation sim;
         if (scenario.useObstacles) {
             sim.env().loadDefaultObstacles();
+            // Export obstacles for plotting
+            sim.env().writeObstaclesCSV("output/obstacles.csv");
         } else {
             sim.env().clearObstacles();
         }
@@ -83,6 +86,9 @@ int main() {
             std::cerr << "Failed to write " << filename << "\n";
         }
     }
+
+    // After running all scenarios and writing CSVs, generate plots.
+    Plotting::generateAllPlots();
 
     return 0;
 }

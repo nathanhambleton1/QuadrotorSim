@@ -1,4 +1,7 @@
 #include "environment.hpp"
+#include <fstream>
+#include <iomanip>
+#include <filesystem>
 #include <cmath>
 
 Environment::Environment() {
@@ -74,5 +77,22 @@ void Environment::addObstacle(double x, double y, double z, double r) {
 void Environment::removeObstacle(std::size_t idx) {
     if (idx < m_obs.size()) {
         m_obs.erase(m_obs.begin() + static_cast<long>(idx));
+    }
+}
+
+void Environment::writeObstaclesCSV(const std::string& filename) const {
+    // Ensure parent directory exists
+    try {
+        std::filesystem::path p(filename);
+        if (p.has_parent_path()) std::filesystem::create_directories(p.parent_path());
+    } catch (...) {
+        // ignore filesystem errors and attempt to open file anyway
+    }
+    std::ofstream ofs(filename);
+    if (!ofs) return;
+    ofs << "cx,cy,cz,r\n";
+    ofs << std::fixed << std::setprecision(6);
+    for (const auto& o : m_obs) {
+        ofs << o.x << "," << o.y << "," << o.z << "," << o.r << "\n";
     }
 }

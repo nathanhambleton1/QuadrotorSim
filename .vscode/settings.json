@@ -1,6 +1,8 @@
 {
     "files.associations": {
-        "vector": "cpp"
+        "vector": "cpp",
+        "filesystem": "cpp",
+        "xstring": "cpp"
     },
     "C_Cpp.default.compilerPath": "cl.exe"
 }

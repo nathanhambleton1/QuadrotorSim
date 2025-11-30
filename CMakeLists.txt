@@ -6,6 +6,28 @@ set(CMAKE_CXX_STANDARD 17)
 
 include_directories(include)
 include_directories(external/eigen/eigen-3.4.0)
+include_directories(external/matplotplusplus/include)
+option(BUILD_MATPLOT "Build Matplot++ as part of the project (may require dependencies)" OFF)
+
+# Matplot++ header locations: prefer building the vendored Matplot++ (if
+# enabled via BUILD_MATPLOT). Otherwise, enable USE_MATPLOT only if a
+# fully-installed header set (including generated exports.h) is present.
+if(BUILD_MATPLOT AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/source/CMakeLists.txt")
+    message(STATUS "Matplot++ build enabled; will add_subdirectory(external/matplotplusplus/source)")
+    # When build is enabled, the add_subdirectory step below will create the
+    # library and the generated headers (exports.h). We don't set USE_MATPLOT
+    # here because the add_subdirectory block will link the target.
+elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/source/matplot/matplot.h" AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/source/matplot/detail/exports.h")
+    message(STATUS "Matplot++ headers found (installed-like layout). Enabling USE_MATPLOT")
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/source)
+    add_compile_definitions(USE_MATPLOT=1)
+elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/include/matplot/matplot.h")
+    message(STATUS "Matplot++ headers found under external/matplotplusplus/include (legacy stub). Enabling USE_MATPLOT")
+    include_directories(${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/include)
+    add_compile_definitions(USE_MATPLOT=1)
+else()
+    message(STATUS "Matplot++ not enabled: using gnuplot fallback for plots. To build Matplot++, set -DBUILD_MATPLOT=ON and ensure dependencies are installed.")
+endif()
 
 add_executable(quadrotor
     src/main.cpp
@@ -14,8 +36,29 @@ add_executable(quadrotor
     src/planner_rrt.cpp
     src/environment.cpp
     src/utils.cpp
+    src/plotting.cpp
     src/simulation.cpp
 )
+
+# If the Matplot++ source is vendored under external/matplotplusplus/source and
+# the user explicitly requests building Matplot++, add it as a subdirectory so
+# CMake generates exported headers (e.g. matplot/detail/exports.h) and creates
+# the Matplot++ target. Building Matplot++ may require external dependencies
+# (BLAS, LAPACK, etc.).
+if(BUILD_MATPLOT)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/source/CMakeLists.txt")
+        message(STATUS "Adding Matplot++ subdirectory to build (BUILD_MATPLOT=ON)")
+        add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/external/matplotplusplus/source external/matplotplusplus_build)
+        # Link the quadrotor target to the Matplot++ target
+        if(TARGET Matplot++::matplot)
+            target_link_libraries(quadrotor PRIVATE Matplot++::matplot)
+        elseif(TARGET matplot)
+            target_link_libraries(quadrotor PRIVATE matplot)
+        endif()
+    else()
+        message(WARNING "BUILD_MATPLOT=ON but Matplot++ source not found under external/matplotplusplus/source")
+    endif()
+endif()
 
 # If you later add Eigen, uncomment the following lines:
 # find_package(Eigen3 REQUIRED)
