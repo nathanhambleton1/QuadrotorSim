@@ -83,6 +83,65 @@ static std::vector<TrajectorySample> loadTrajectoryCSV(const std::string& csvPat
     return out;
 }
 
+// Helper: compute total path length (meters)
+static double computePathLength(const std::vector<TrajectorySample>& samples) {
+    double path_length = 0.0;
+    if (samples.size() < 2) return 0.0;
+    for (size_t i = 1; i < samples.size(); ++i) {
+        double dx = samples[i].px - samples[i-1].px;
+        double dy = samples[i].py - samples[i-1].py;
+        double dz = samples[i].pz - samples[i-1].pz;
+        path_length += std::sqrt(dx*dx + dy*dy + dz*dz);
+    }
+    return path_length;
+}
+
+// Helper: compute RMS error, max error, and time-to-goal (threshold r_goal)
+static void computeErrorMetrics(const std::vector<TrajectorySample>& samples,
+                                const Eigen::Vector3d& goal,
+                                double r_goal,
+                                double &out_rms,
+                                double &out_max,
+                                double &out_time_to_goal) {
+    out_max = 0.0;
+    double sum_sq = 0.0;
+    out_time_to_goal = -1.0;
+    if (samples.empty()) { out_rms = 0.0; return; }
+    std::vector<double> errors; errors.reserve(samples.size());
+    for (const auto &s : samples) {
+        double dx = s.px - goal.x();
+        double dy = s.py - goal.y();
+        double dz = s.pz - goal.z();
+        double e = std::sqrt(dx*dx + dy*dy + dz*dz);
+        errors.push_back(e);
+        if (e > out_max) out_max = e;
+        sum_sq += e*e;
+    }
+    out_rms = std::sqrt(sum_sq / static_cast<double>(errors.size()));
+    for (size_t i = 0; i < errors.size(); ++i) {
+        if (errors[i] <= r_goal) { out_time_to_goal = samples[i].t; break; }
+    }
+}
+
+// Helper: compute minimum clearance to any obstacle (distance - radius). Returns +inf if no obstacles.
+static double computeMinClearance(const std::vector<TrajectorySample>& samples,
+                                  const std::vector<SphereObstacle>& obstacles) {
+    if (samples.empty() || obstacles.empty()) return std::numeric_limits<double>::infinity();
+    double global_min = std::numeric_limits<double>::infinity();
+    for (const auto &s : samples) {
+        double min_d = std::numeric_limits<double>::infinity();
+        for (const auto &o : obstacles) {
+            double dx = s.px - o.cx;
+            double dy = s.py - o.cy;
+            double dz = s.pz - o.cz;
+            double d = std::sqrt(dx*dx + dy*dy + dz*dz) - o.r;
+            if (d < min_d) min_d = d;
+        }
+        if (min_d < global_min) global_min = min_d;
+    }
+    return global_min;
+}
+
 namespace Plotting {
 
 void generateBaselinePlots(const std::string& csvPath, const Eigen::Vector3d& goal) {
@@ -350,6 +409,8 @@ void generateAllPlots() {
     // High-goal scenario
     Eigen::Vector3d goal_high(6.0, 2.0, 2.5);
     generateHighgoalPlots("output/traj_highgoal.csv", goal_high, "output/obstacles.csv");
+    // After generating individual scenario plots, create the metrics summary and optional bar charts
+    generateMetricsSummary();
 
 }
 
@@ -710,6 +771,107 @@ void generateHighgoalPlots(const std::string& csvPath, const Eigen::Vector3d& go
 }
 
 void generateMetricsSummary() {
-}
+    // Ensure metrics output directory exists
+    fs::create_directories("figures/metrics");
+
+    const double r_goal = 0.3;
+
+    // Scenario definitions
+    struct ScenarioInfo { std::string name; std::string traj; std::string obstacles; Eigen::Vector3d goal; bool hasObstacles; };
+    std::vector<ScenarioInfo> scenarios;
+    scenarios.push_back({"Baseline", "output/traj_baseline.csv", "", Eigen::Vector3d(6.0,2.0,1.5), false});
+    scenarios.push_back({"Obstacles", "output/traj_obstacles.csv", "output/obstacles.csv", Eigen::Vector3d(6.0,2.0,1.5), true});
+    scenarios.push_back({"Highgoal", "output/traj_highgoal.csv", "", Eigen::Vector3d(6.0,2.0,2.5), false});
+
+    // Prepare CSV
+    std::string csv_out = "figures/metrics/metrics_summary.csv";
+    std::ofstream ofs(csv_out);
+    if (!ofs.is_open()) {
+        std::cerr << "Failed to open metrics CSV for writing: " << csv_out << "\n";
+        return;
+    }
+    ofs << "Scenario,PathLength_m,TimeToGoal_s,RMSerror_m,MaxError_m,MinClearance_m\n";
+
+    // Collect data for bar charts
+    std::vector<std::string> labels;
+    std::vector<double> path_lengths;
+    std::vector<double> times_to_goal;
+
+    for (const auto &sc : scenarios) {
+        labels.push_back(sc.name);
+        double path_length = 0.0;
+        double rms_err = 0.0;
+        double max_err = 0.0;
+        double time_to_goal = -1.0;
+        double min_clearance = std::numeric_limits<double>::infinity();
+
+        if (!fs::exists(sc.traj)) {
+            std::cerr << "Metrics: trajectory CSV not found for scenario '" << sc.name << "': " << sc.traj << "\n";
+            // write empty row with N/A
+            ofs << sc.name << "," << "" << "," << "" << "," << "" << "," << "" << "," << "" << "\n";
+            path_lengths.push_back(0.0);
+            times_to_goal.push_back(0.0);
+            continue;
+        }
+
+        auto samples = loadTrajectoryCSV(sc.traj);
+        if (!samples.empty()) {
+            path_length = computePathLength(samples);
+            computeErrorMetrics(samples, sc.goal, r_goal, rms_err, max_err, time_to_goal);
+            if (sc.hasObstacles && fs::exists(sc.obstacles)) {
+                auto obstacles = loadObstaclesCSV(sc.obstacles);
+                min_clearance = computeMinClearance(samples, obstacles);
+            }
+        }
+
+        // CSV formatting: if min_clearance is +inf, write empty or N/A
+        ofs << sc.name << ",";
+        ofs << path_length << ",";
+        if (time_to_goal >= 0.0) ofs << time_to_goal << ","; else ofs << ",";
+        ofs << rms_err << "," << max_err << ",";
+        if (min_clearance == std::numeric_limits<double>::infinity()) ofs << ""; else ofs << min_clearance;
+        ofs << "\n";
+
+        path_lengths.push_back(path_length);
+        times_to_goal.push_back(time_to_goal >= 0.0 ? time_to_goal : 0.0);
+    }
+
+    ofs.close();
+    std::cout << "Wrote metrics CSV: " << csv_out << "\n";
+
+#ifdef USE_MATPLOT
+    // Draw simple vertical-line bars using matplot::plot (compatible with the vendored stub)
+    // Path length "bars"
+    matplot::figure();
+    std::vector<double> xpos(path_lengths.size());
+    for (size_t i = 0; i < xpos.size(); ++i) xpos[i] = static_cast<double>(i);
+    for (size_t i = 0; i < path_lengths.size(); ++i) {
+        std::vector<double> xv = {xpos[i], xpos[i]};
+        std::vector<double> yv = {0.0, path_lengths[i]};
+        matplot::plot(xv, yv);
+    }
+    matplot::ylabel("Path length [m]");
+    matplot::title("Path Length by Scenario");
+    matplot::save("figures/metrics/path_length_bar.png");
+
+    // Time to goal "bars"
+    matplot::figure();
+    for (size_t i = 0; i < times_to_goal.size(); ++i) {
+        std::vector<double> xv = {xpos[i], xpos[i]};
+        std::vector<double> yv = {0.0, times_to_goal[i]};
+        matplot::plot(xv, yv);
+    }
+    matplot::ylabel("Time to goal [s]");
+    matplot::title("Time to Goal by Scenario");
+    matplot::save("figures/metrics/time_to_goal_bar.png");
+#else
+    // Matplot++ not available – skip bar charts
+#endif
+
 
 } // namespace Plotting
+
+}
+
+// NOTE: extra closing brace added to balance an unmatched opening brace
+
