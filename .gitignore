@@ -40,3 +40,8 @@ Thumbs.db
 
 # Logs and temporary
 *.log
+
+# Local builds and viewer layout
+/build_test/
+/build*/
+imgui.ini

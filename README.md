@@ -1,10 +1,10 @@
 https://github.com/user-attachments/assets/724a550a-998c-4e17-91e0-73dfc19b1bd0
 
- # QuadrotorSim — Documentation
+# QuadrotorSim
 
 This repository provides a compact quadrotor simulation environment used for teaching and rapid experimentation. It implements a simple dynamics model, an RRT planner for collision-free path planning, an LQR-style controller for tracking, and a small ImGui-based viewer for visualization.
 
-This README gives an expanded, practical guide: architecture, build/run instructions (PowerShell and Unix), file-by-file descriptions, implementation notes (controller and planner details), the CSV output format, guidance for preparing the course report, and suggested next steps.
+This README covers the architecture, build and run instructions (PowerShell and Unix), controller and planner details, the CSV output format, and a file-by-file overview.
 
 ## Quick status
 
@@ -21,8 +21,9 @@ This README gives an expanded, practical guide: architecture, build/run instruct
 - Simulation and environment
 - CSV / outputs
 - File-by-file overview
-- Preparing the course report (what to include)
-- Troubleshooting and next steps
+- Troubleshooting
+- Future work
+- License
 
 ## High-level architecture
 
@@ -204,77 +205,17 @@ Below is a more detailed description of what each header and source contains and
   - `utils.cpp`
     - CSV writing utilities for trajectories and obstacles. Useful when creating figures for the report.
 
-## Project completion checklist (Track 1 mapping)
-
-This checklist maps the course Track 1 requirements to the repository artifacts and current completion status. Use it to prepare the final submission and the short report.
-
-- Requirement: Control algorithm (e.g., LQR) implemented and used to stabilize/track the quadrotor.
-  - Implemented: Yes (fixed-gain LQR-style PD controller).
-  - Key files: `include/controller_lqr.hpp`, `src/controller_lqr.cpp`.
-  - Notes: Gains are hard-coded in `controller_lqr.cpp`. If you want to present a computed LQR, add an ARE solver or compute K offline and document it in the report.
-
-- Requirement: Planning algorithm (trajectory or path planner) implemented to avoid obstacles.
-  - Implemented: Yes (RRT).
-  - Key files: `include/planner_rrt.hpp`, `src/planner_rrt.cpp`.
-  - Notes: Planner uses `Environment::segmentInCollision(...)` to ensure edges are collision-free. Returned path is densified for tracking.
-
-- Requirement: Simulation that ties dynamics, planner, and controller to produce collision-free trajectories.
-  - Implemented: Yes.
-  - Key files: `include/simulation.hpp`, `src/simulation.cpp`, `src/quad_dynamics.cpp`, `src/environment.cpp`.
-  - Notes: `main.cpp` contains example scenarios and writes trajectory CSVs for analysis.
-
-- Requirement: Evidence / results (plots, logs, CSVs) for the report.
-  - Implemented: Partially — code writes CSVs via `src/utils.cpp`, but CSVs/plots are not yet added to the repo.
-  - Key files: `src/utils.cpp`, `main.cpp` (which triggers CSV writing).
-  - Next action: Run `quadrotor` to produce example `traj_<scenario>.csv` files and generate plots (I can do this for you).
-
-- Requirement: Final report (≤6 pages two-column) describing methods and results.
-  - Implemented: No (report missing). The README now documents what to include.
-  - Next action: Draft the LaTeX (IEEE two-column) report, include plots from CSVs, and export PDF for submission.
-
-Checklist summary:
-
-- Code for control + planning + simulation: PRESENT
-- Collision checking with obstacles: PRESENT
-- CSV output for trajectories: PRESENT (writer implemented, artifacts not produced yet)
-- Final written report (PDF): MISSING — required before submission
-
-If you'd like, I can run the headless `quadrotor` scenarios, produce the CSVs, generate figures (3D trajectory + top-down), and draft the 6-page LaTeX report with those figures. Tell me which scenarios you want to include (default: all three from `main.cpp`) and I'll run/build and attach the artifacts.
-
-## Preparing the course report (what to include)
-
-Your final submission for Track 1 should include code (this repository) and a report (≤6 pages, two-column). The report should contain at minimum:
-
-1. Abstract: one-paragraph summary of what you implemented and results.
-2. Introduction/Background: problem motivation and related approaches.
-3. Methods: detailed math for the dynamics, control law used (explicitly show K matrix and gravity compensation), planner algorithm (RRT pseudocode and parameter choices), and simulation parameters (dt, integrator, robot model).
-4. Results: plots and discussion. Include at least one 3D trajectory plot and a top-down map with obstacles and planned path. Use CSV files produced by the code for plots.
-5. Discussion: design choices (e.g., why fixed-K vs runtime LQR), limitations, and future improvements.
-6. Conclusion and references.
-
-Practical note: explicitly state whether your controller is a pre-tuned PD/LQR-style controller or a full LQR computed from A/B and Q/R. If needed, I can help compute LQR gains (solve ARE) and add that to the code.
-
 ## Troubleshooting
 
 - Build problems on Windows: ensure Visual Studio C++ workload is installed and select the correct generator and architecture (`-A x64`).
 - Missing headers (Eigen): ensure `external/eigen` is present or modify `CMakeLists.txt` to find a system Eigen.
 - If planner returns no path often: adjust sampling bounds, increase `maxIterations`, or check obstacle placements via `sim.env().loadDefaultObstacles()` / `clearObstacles()` in `main.cpp`.
 
-## Recommended next steps (I can do these for you)
+## Future work
 
-1. Generate trajectory CSVs by running the examples and produce plots (Python/matplotlib). I can create the plotting script and produce figures.
-2. Draft a two-column LaTeX report (≤6 pages) using your chosen figures and the method descriptions. I can prepare the template and populate it with code excerpts and figures.
-3. Implement a formal continuous-time LQR gain computation (solve ARE) and compare performance with the current fixed-gain controller.
-
-Tell me which of the above you'd like me to do next (for example: "run the simulation and make plots" or "draft the LaTeX report") and I'll proceed.
+- Compute LQR gains from the linearized model (solve the ARE) and compare with the current fixed-gain controller.
+- Plot the trajectory CSVs (3D path and top-down view with obstacles).
 
 ## License
 
-No license file is included by default. If you want me to add an MIT license, say so and I will add `LICENSE` to the repo.
-
-## Contact
-
-If you need additional edits, plots or an actual run of the simulation to produce example CSV files and images for the report, let me know which scenario(s) to run and I'll produce them and attach the artifacts.
-
----
-Updated README to be more actionable and to capture implementation details needed for the course report.
+[MIT](LICENSE). Third-party code under `external/` (Eigen, Dear ImGui, Matplot++) keeps its own license.
